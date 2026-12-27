@@ -99,7 +99,24 @@ window.Instagram = (() => {
     if (tipo === "perfil") {
       paisaje(x, 0, 0, W, H); ciudad(x, H, W, 460); return;
     }
-    if (tipo === "resena") {
+    if (tipo === "pregunta") {
+      const lomos = historia ? 620 : 430; pie = H - lomos - 130;
+      paisaje(x, 0, 0, W, H); ciudad(x, H, W, lomos); firma = K.papel; linea = K.vivo;
+      escribir(x, o.titulo, { px: m, py: y0 + 20, ancho: W - 2 * m, alto: H * .34, max: 116, fuente: TT, color: K.noche });
+      const y = subrayar(x, m, K.rojo);
+      escribir(x, "Responde en el enlace del perfil", { px: m, py: y + 14, ancho: W - 2 * m, alto: 60, max: 46, fuente: S, estilo: "700", color: K.noche });
+    } else if (tipo === "aporte") {
+      const t = U.APORTES[o.tipo], [f, c] = U.TAPAS[t.tapa], corte = H * .27, claro = t.tapa === 2 || t.tapa === 4;
+      firma = c; linea = claro ? K.rojo : K.vivo;
+      fondo(f); paisaje(x, 0, 0, W, corte);
+      let y = escribir(x, t.uno, { px: m, py: corte + 54, ancho: W - 2 * m, alto: 60, max: 40, fuente: S, estilo: "700", color: c });
+      escribir(x, o.titulo, { px: m, py: y + 12, ancho: W - 2 * m, alto: 210, max: 92, fuente: TT, color: c });
+      y = subrayar(x, m, linea) + 10;
+      if (t.sub(o)) y = escribir(x, t.sub(o), { px: m, py: y, ancho: W - 2 * m, alto: 60, max: 42, fuente: S, estilo: "700", color: c });
+      if (o.puntaje) { puntos(x, o.puntaje, m, y + 16, c); y += 80; }
+      escribir(x, o.texto, { px: m, py: y + 22, ancho: W - 2 * m, alto: Math.max(60, pie - 90 - y - 40), max: 52, min: 34, color: c });
+      escribir(x, `${o.tipo === "opinion" ? "Opina" : "Recomienda"} ${o.nombre}`, { px: m, py: pie - 66, ancho: W - 2 * m, alto: 56, max: 42, fuente: S, estilo: "700", color: c });
+    } else if (tipo === "resena") {
       const corte = H * .58; firma = K.papel; linea = K.vivo;
       fondo(K.noche); paisaje(x, 0, 0, W, corte);
       const w = Math.min(500, (H * .62 - y0) / 1.5);
@@ -134,33 +151,40 @@ window.Instagram = (() => {
   const etiqueta = s => "#" + String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join("");
   function leyenda(tipo, o) {
     if (tipo === "perfil") return `${CONFIG.nombre}\n${CONFIG.frase}`;
+    if (tipo === "pregunta") return `${o.titulo}\n\nCuéntanos en el enlace del perfil. Las mejores respuestas aparecerán en ${CONFIG.nombre}.\n\n#LeerEnSantiago #SantiagoDeChile #BookstagramChile`;
+    if (tipo === "aporte") return `${o.titulo}\n${U.APORTES[o.tipo].sub(o)}\n\n«${o.texto}»\n\n${o.tipo === "opinion" ? "Opina" : "Recomienda"} ${o.nombre}, de nuestra comunidad.\nComparte la tuya en el enlace del perfil.\n\n#LeerEnSantiago #SantiagoDeChile #BookstagramChile ${etiqueta(o.tipo === "opinion" ? o.detalle : o.titulo)}`;
     if (tipo === "lugar") return `${o.nombre}\n${[o.direccion, o.comuna].filter(Boolean).join(", ")}\n\n${o.descripcion || ""}\n\n¿Qué libro llevarías?\n\n#LeerEnSantiago #SantiagoDeChile #CafesDeSantiago ${etiqueta(o.comuna)}`;
     return `${tipo === "cita" && o.cita ? `«${o.cita}»\n\n` : ""}${o.titulo}, de ${o.autor}\n${o.puntaje} de 5 tazas\n\n${o.resena || ""}${o.recomendado_para ? `\n\nIdeal para: ${o.recomendado_para}` : ""}\n\n¿Ya lo leíste?\n\n#LeerEnSantiago #BookstagramChile #LibrosRecomendados ${etiqueta(o.autor)}`;
   }
 
   async function vista(caja) {
-    const [libros, lugares] = await Promise.all([Datos.listar("libros"), Datos.listar("lugares")]);
+    const [libros, lugares, todos] = await Promise.all([Datos.listar("libros"), Datos.listar("lugares"), Datos.listar("aportes").catch(() => [])]);
+    const aportes = todos.filter(a => a.aprobado && U.APORTES[a.tipo]);
     misLibros = libros;
     caja.innerHTML = `<div class="dos"><div class="caja"><h2>Crear publicación</h2>
-      <label>Plantilla<select id="ig-tipo"><option value="resena">Reseña de libro</option><option value="cita">Cita de libro</option><option value="lugar">Lugar para leer</option><option value="perfil">Foto de perfil</option></select></label>
+      <label>Plantilla<select id="ig-tipo"><option value="resena">Reseña de libro</option><option value="cita">Cita de libro</option><option value="lugar">Lugar para leer</option><option value="aporte">Aporte de la comunidad</option><option value="pregunta">Pregunta a la comunidad</option><option value="perfil">Foto de perfil</option></select></label>
       <label>Contenido<select id="ig-item"></select></label>
+      <label id="ig-propia" hidden>O escribe tu pregunta<input id="ig-pregunta" maxlength="120"></label>
       <label>Formato<select id="ig-alto"><option value="1350">Publicación (1080 × 1350)</option><option value="1920">Historia (1080 × 1920)</option></select></label>
       <label>Texto para acompañar<textarea id="ig-texto" style="min-height:230px"></textarea></label>
       <div class="acciones"><button class="boton" id="ig-bajar">Descargar imagen</button><button class="boton claro" id="ig-copiar">Copiar texto</button></div><p class="estado" id="estado" role="status"></p></div>
       <canvas id="ig-lienzo" width="1080" height="1350" role="img" aria-label="Vista previa de la publicación"></canvas></div>`;
     const q = s => caja.querySelector("#ig-" + s), cv = q("lienzo"), estado = caja.querySelector("#estado");
-    const lista = () => ({ lugar: lugares, perfil: [{ nombre: CONFIG.nombre }] })[q("tipo").value] || libros;
+    const preguntas = ["¿En qué café de Santiago se lee mejor?", "¿Qué librería de barrio hay que conocer?", "¿Qué libro prestaste y nunca volvió?", "¿Qué autora chilena nueva hay que leer?", "¿Qué libro te cambió el año?"].map(titulo => ({ titulo }));
+    const lista = () => ({ lugar: lugares, aporte: aportes, pregunta: preguntas, perfil: [{ nombre: CONFIG.nombre }] })[q("tipo").value] || libros;
     let turno = 0;
     const pintar = async () => {
-      const o = lista()[q("item").value], n = ++turno; if (!o) { estado.textContent = "Primero agrega contenido en el panel."; return; }
+      const propia = q("tipo").value === "pregunta" && q("pregunta").value.trim();
+      const o = propia ? { titulo: propia } : lista()[q("item").value], n = ++turno; if (!o) { estado.textContent = "Primero agrega contenido en el panel."; return; }
       estado.textContent = "";
       const tmp = document.createElement("canvas"); await dibujar(tmp, q("tipo").value, o, q("tipo").value === "perfil" ? 1080 : +q("alto").value);
       if (n !== turno) return;
       cv.width = tmp.width; cv.height = tmp.height; cv.getContext("2d").drawImage(tmp, 0, 0);
       q("texto").value = leyenda(q("tipo").value, o);
     };
-    const llenar = () => { q("item").innerHTML = lista().map((o, i) => `<option value="${i}">${esc(o.titulo || o.nombre)}</option>`).join(""); return pintar(); };
-    q("tipo").onchange = llenar; q("item").onchange = q("alto").onchange = pintar;
+    const llenar = () => { q("propia").hidden = q("tipo").value !== "pregunta"; q("item").innerHTML = lista().map((o, i) => `<option value="${i}">${esc(o.titulo || o.nombre)}</option>`).join(""); return pintar(); };
+    q("tipo").onchange = llenar; q("alto").onchange = q("pregunta").oninput = pintar;
+    q("item").onchange = () => { q("pregunta").value = ""; pintar(); };
     q("bajar").onclick = () => cv.toBlob(b => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `instagram-${q("tipo").value}-${Date.now()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     });

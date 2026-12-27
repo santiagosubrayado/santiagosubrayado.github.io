@@ -76,9 +76,66 @@
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("button[data-id]"); if (b) abrirFicha(b.dataset.id);
-    if (e.target === $("ficha") || e.target.closest(".cerrar")) $("ficha").close();
+    if (e.target.closest("[data-compartir]")) $("compartir").showModal();
+    if (e.target.tagName === "DIALOG" || e.target.closest(".cerrar")) e.target.closest("dialog").close();
   });
   ["buscar", "f-anio", "f-genero", "f-reco"].forEach(i => $(i).addEventListener("input", pintarLibros));
+
+  /* ---------- comunidad ---------- */
+  const A = U.APORTES, mapa = (...partes) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([...partes, "Chile"].filter(Boolean).join(", "));
+  let aportes = [], filtro = "", tope = 9;
+
+  function pintarAportes() {
+    const todos = aportes.filter(a => a.aprobado && A[a.tipo]), v = todos.filter(a => !filtro || a.tipo === filtro);
+    $("filtro-aportes").hidden = !todos.length;
+    $("filtro-aportes").innerHTML = [["", "Todo"], ...Object.entries(A).map(([k, t]) => [k, t.varios])].map(([k, n]) => `<button data-filtro="${k}" aria-pressed="${k === filtro}">${n}</button>`).join("");
+    $("lista-aportes").innerHTML = v.slice(0, tope).map(a => {
+      const t = A[a.tipo], lugar = a.tipo === "cafe" || a.tipo === "libreria", web = enlace(a.enlace);
+      return `<article class="aporte t${t.tapa}"><p class="tipo">${t.uno}</p><h3>${esc(a.titulo)}</h3>${t.sub(a) ? `<p>${esc(t.sub(a))}</p>` : ""}${a.puntaje ? tazas(a.puntaje) : ""}
+        <p class="resena">${esc(a.texto)}</p>${a.datos?.length ? `<p>${esc(a.datos.join(" · "))}</p>` : ""}
+        ${lugar || web ? `<p class="enlaces">${lugar ? `<a href="${esc(mapa(a.titulo, a.direccion, a.detalle))}" target="_blank" rel="noopener">Cómo llegar</a>` : ""}${web ? `<a href="${web}" target="_blank" rel="noopener nofollow ugc">Visitar enlace</a>` : ""}</p>` : ""}
+        <p class="firma">${a.tipo === "opinion" ? "Opina" : "Recomienda"} <strong>${esc(a.nombre)}</strong></p></article>`;
+    }).join("") || `<p class="vacio">${todos.length ? "Todavía no hay aportes de este tipo. ¿Te animas con el primero?" : "Un libro, una librería, un café, alguien que recién publica. La primera recomendación puede ser la tuya."}</p>`;
+    $("mas-aportes").hidden = v.length <= tope;
+  }
+  $("filtro-aportes").onclick = e => {
+    const b = e.target.closest("[data-filtro]"); if (!b) return;
+    filtro = b.dataset.filtro; tope = 9; pintarAportes();
+    $("filtro-aportes").querySelector(`[data-filtro="${filtro}"]`).focus();
+  };
+  $("mas-aportes").onclick = () => { tope += 9; pintarAportes(); };
+
+  {
+    const f = $("f-aporte"), estado = f.querySelector(".estado"), b = f.querySelector(".boton");
+    $("a-tipos").insertAdjacentHTML("beforeend", Object.entries(A).map(([k, t], i) => `<label class="t${t.tapa}"><input type="radio" name="tipo" value="${k}" ${i ? "" : "checked"}>${t.uno}</label>`).join(""));
+    const adaptar = () => {
+      const k = f.elements.tipo.value, t = A[k];
+      ["titulo", "detalle", "texto"].forEach(c => $("a-et-" + c).textContent = t[c]);
+      f.elements.detalle.required = k !== "autor";
+      // Lo que no corresponde al tipo se oculta y no se envía ni se valida.
+      f.querySelectorAll("[data-para]").forEach(e => {
+        e.hidden = !e.dataset.para.split(" ").includes(k);
+        (e.matches("fieldset") ? [e] : e.querySelectorAll("input, select")).forEach(i => i.disabled = e.hidden);
+      });
+    };
+    $("a-tipos").onchange = () => { estado.textContent = ""; adaptar(); };
+    adaptar();
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const d = new FormData(f), v = c => (d.get(c) || "").trim();
+      const a = { tipo: v("tipo"), titulo: v("titulo"), detalle: v("detalle"), texto: v("texto"), puntaje: +v("puntaje") || null, direccion: v("direccion"), enlace: v("enlace"), datos: d.getAll("datos"), nombre: v("nombre") };
+      if (!a.titulo || !a.texto || !a.nombre) { estado.textContent = "Completa el nombre, tu recomendación y tu firma."; return; }
+      b.disabled = true; estado.textContent = "Enviando…";
+      try {
+        if (!v("web")) await Datos.aportar(a);
+        f.reset(); f.elements.tipo.value = a.tipo; adaptar();
+        estado.textContent = "Gracias. Tu aporte aparecerá cuando lo hayamos revisado.";
+      } catch (e) { console.error(e); estado.textContent = "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo en unos minutos."; }
+      b.disabled = false;
+    };
+    // El enlace del perfil de Instagram puede terminar en #comparte para abrir el formulario.
+    if (location.hash === "#comparte") $("compartir").showModal();
+  }
 
   /* ---------- lugares ---------- */
   // Ilustración mientras el lugar no tenga foto propia.
@@ -87,11 +144,10 @@
     : `<svg class="escena" viewBox="0 0 320 180" aria-hidden="true"><path fill="#f7a58b" d="M0 0h320v180H0z"/><circle cx="150" cy="44" r="20" fill="#fff0c4"/><path fill="#b0507a" d="M0 104l46-38 34 26 46-52 44 48 34-24 52 46 28-20 36 30v40H0z"/><path fill="#fff4e8" d="M126 40l-20 23 10-3 10 9 10-7 11 2z"/><path fill="#4a1a44" opacity=".2" d="M126 40L80 92l22 22 18-30zM46 66L0 104l24 18 18-26z"/><path fill="#4a1a44" d="M0 138h320v42H0z"/><path fill="#d0193a" d="M42 118h122v12H42z"/><path fill="#fff4e8" d="M48 130h116v8H48z"/><path fill="#1f5f6b" d="M52 104h106v14H52z"/><path fill="#fff4e8" d="M212 84h62v28a28 28 0 0 1-28 28h-6a28 28 0 0 1-28-28z"/><path fill="#f3cdb4" d="M212 84h16v28c0 12 3 22 12 28a28 28 0 0 1-28-28z"/><path fill="none" stroke="#fff4e8" stroke-width="7" d="M274 92h8a12 12 0 0 1 0 24h-9"/><path fill="none" stroke="#fff4e8" stroke-width="5" stroke-linecap="round" d="M232 70c-8-10 8-16 0-28M252 70c-8-10 8-16 0-28"/></svg>`;
 
   const pintarLugares = () => $("lista-lugares").innerHTML = lugares.map(l => {
-    const mapa = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([l.nombre, l.direccion, l.comuna, "Chile"].filter(Boolean).join(", "));
     return `<article class="lugar">${imagen(l.foto) ? `<img src="${imagen(l.foto)}" alt="${esc(l.nombre)}" loading="lazy">` : escena(l.tipo)}<div>
       <h3>${esc(l.nombre)}</h3><p class="tipo">${esc(l.tipo)} en ${esc(l.comuna)}</p><p>${esc(l.descripcion)}</p><p>${esc(l.direccion)}</p>
       ${l.visitado ? '<p class="sello">Leí aquí</p>' : ""}
-      <p class="enlaces"><a href="${esc(mapa)}" target="_blank" rel="noopener">Cómo llegar</a>${enlace(l.enlace) ? `<a href="${enlace(l.enlace)}" target="_blank" rel="noopener">Sitio del lugar</a>` : ""}</p></div></article>`;
+      <p class="enlaces"><a href="${esc(mapa(l.nombre, l.direccion, l.comuna))}" target="_blank" rel="noopener">Cómo llegar</a>${enlace(l.enlace) ? `<a href="${enlace(l.enlace)}" target="_blank" rel="noopener">Sitio del lugar</a>` : ""}</p></div></article>`;
   }).join("") || '<p class="vacio">Pronto habrá lugares para recomendar.</p>';
 
   /* ---------- noticias ---------- */
@@ -104,6 +160,9 @@
   }).join("");
 
   /* ---------- carga ---------- */
+  Datos.listar("aportes").then(a => { aportes = a; pintarAportes(); }, e => {
+    console.error(e); $("lista-aportes").innerHTML = '<p class="vacio">No se pudieron cargar los aportes. Recarga la página en unos minutos.</p>';
+  });
   (async () => {
     try {
       let fotos;

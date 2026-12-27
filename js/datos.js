@@ -1,7 +1,10 @@
 // Capa de datos: misma interfaz para el modo de prueba (IndexedDB) y Supabase.
 window.Datos = (() => {
   const C = window.CONFIG;
-  const conectado = !!(C.supabaseUrl && C.supabaseClave);
+  // En tu computador, abrir con "?prueba" usa datos de muestra sin tocar la base real ("?prueba=no" lo apaga).
+  const local = ["localhost", "127.0.0.1", ""].includes(location.hostname), q = new URLSearchParams(location.search);
+  if (local && q.has("prueba")) sessionStorage.prueba = q.get("prueba") === "no" ? "" : "1";
+  const conectado = !!(C.supabaseUrl && C.supabaseClave) && !(local && sessionStorage.prueba);
   const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
   /* ---------- modo de prueba ---------- */
@@ -45,6 +48,7 @@ window.Datos = (() => {
       if (t === "libros") await escribir("comentarios", (await leer("comentarios")).filter(c => c.libro_id !== id));
     },
     comentar: async c => prueba.guardar("comentarios", { ...c, aprobado: false }),
+    aportar: async a => prueba.guardar("aportes", { ...a, aprobado: false }),
     subir: blob => new Promise((ok, mal) => {
       const r = new FileReader();
       r.onload = () => ok(r.result); r.onerror = () => mal(r.error);
@@ -77,6 +81,7 @@ window.Datos = (() => {
       if (!filas.length) throw new Error("No se borró: tu cuenta no figura como administradora.");
     },
     comentar: async c => { revisar(await (await sb()).from("comentarios").insert(c)); },
+    aportar: async a => { revisar(await (await sb()).from("aportes").insert(a)); },
     subir: async blob => {
       const s = (await sb()).storage.from("fotos"), ruta = nuevoId() + ".jpg";
       revisar(await s.upload(ruta, blob, { contentType: "image/jpeg" }));
@@ -104,6 +109,13 @@ window.U = {
   tono: s => [...String(s)].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 10007, 11) % 5,
   // Fondo y letra de tapas y lomos. El orden coincide con .t0 a .t4 en estilo.css.
   TAPAS: [["#d0193a", "#fff4e8"], ["#1f5f6b", "#ffe3a8"], ["#ffd98f", "#4a1a44"], ["#75356b", "#fff4e8"], ["#fff1e4", "#8f1f4d"]],
+  // Tipos de aporte de la comunidad. "tapa" es el color de su tarjeta en TAPAS.
+  APORTES: {
+    opinion: { uno: "Opinión de un libro", varios: "Opiniones", tapa: 3, titulo: "Título del libro", detalle: "Autor o autora", texto: "¿Qué te pareció?", sub: a => a.detalle },
+    libreria: { uno: "Librería", varios: "Librerías", tapa: 1, titulo: "Nombre de la librería", detalle: "Comuna", texto: "¿Por qué vale la pena ir?", sub: a => [a.direccion, a.detalle].filter(Boolean).join(", ") },
+    cafe: { uno: "Café o lugar para leer", varios: "Cafés y lugares", tapa: 2, titulo: "Nombre del lugar", detalle: "Comuna", texto: "¿Cómo es leer ahí?", sub: a => [a.direccion, a.detalle].filter(Boolean).join(", ") },
+    autor: { uno: "Autor o autora emergente", varios: "Autores emergentes", tapa: 4, titulo: "Nombre del autor o autora", detalle: "Una obra para comenzar (opcional)", texto: "¿Por qué hay que leerle?", sub: a => a.detalle ? "Para comenzar: " + a.detalle : "" }
+  },
   // Cordillera en un lienzo de 1440 x 760. La luz viene del sol, a la derecha.
   paisaje: () => {
     const capas = [{ sol: [1165, 150, 74], f: "#fff0c4" }];

@@ -86,12 +86,33 @@
     const grupo = (tit, filas) => `<section class="caja"><h2>${tit} (${filas.length})</h2><div>${filas.map(c => `<div class="fila"><div><strong>${esc(c.nombre)}</strong> sobre ${esc(libros.find(l => l.id === c.libro_id)?.titulo || "un libro borrado")}<br>${esc(c.texto)}</div>
       ${c.aprobado ? "" : `<button data-ok="${esc(c.id)}">Aprobar</button>`}<button class="peligro" data-no="${esc(c.id)}">Borrar</button></div>`).join("") || "<p>Nada por aquí.</p>"}</div></section>`;
     caja.innerHTML = `<p class="estado" id="estado" role="status"></p><div class="dos" style="grid-template-columns:1fr">${grupo("Por revisar", cs.filter(c => !c.aprobado))}${grupo("Aprobados", cs.filter(c => c.aprobado))}</div>`;
-    caja.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => intentar(async () => { await Datos.guardar("comentarios", { id: b.dataset.ok, aprobado: true }); await vistaComentarios(caja); }));
-    caja.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { if (confirm("¿Borrar este comentario?")) intentar(async () => { await Datos.borrar("comentarios", b.dataset.no); await vistaComentarios(caja); }); });
+    caja.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => intentar(async () => { await Datos.guardar("comentarios", { id: b.dataset.ok, aprobado: true }); await vistaComentarios(caja); contar(); }));
+    caja.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { if (confirm("¿Borrar este comentario?")) intentar(async () => { await Datos.borrar("comentarios", b.dataset.no); await vistaComentarios(caja); contar(); }); });
   }
 
+  async function vistaAportes(caja) {
+    const as = await Datos.listar("aportes");
+    const fila = a => {
+      const t = U.APORTES[a.tipo] || { uno: a.tipo, sub: () => "" }, web = U.enlace(a.enlace);
+      return `<div class="fila aporte-fila"><div><small>${esc(t.uno)}${a.ejemplo ? " (ejemplo)" : ""}</small><strong>${esc(a.titulo)}</strong>${t.sub(a) ? `<br>${esc(t.sub(a))}` : ""}${a.puntaje ? `<br>${esc(a.puntaje)} de 5 tazas` : ""}
+        <p class="resena">${esc(a.texto)}</p>${a.datos?.length ? `<p>${esc(a.datos.join(", "))}</p>` : ""}${web ? `<p>Enlace: <a href="${web}" target="_blank" rel="noopener nofollow">${web}</a></p>` : ""}<small>Enviado por ${esc(a.nombre)}</small></div>
+        <button data-ok="${esc(a.id)}" data-valor="${a.aprobado ? "" : "1"}">${a.aprobado ? "Ocultar" : "Aprobar"}</button><button class="peligro" data-no="${esc(a.id)}">Borrar</button></div>`;
+    };
+    const grupo = (tit, filas) => `<section class="caja"><h2>${tit} (${filas.length})</h2><div>${filas.map(fila).join("") || "<p>Nada por aquí.</p>"}</div></section>`;
+    caja.innerHTML = `<p class="estado" id="estado" role="status"></p><div class="dos" style="grid-template-columns:1fr">${grupo("Por revisar", as.filter(a => !a.aprobado))}${grupo("Publicados", as.filter(a => a.aprobado))}</div>`;
+    const recargar = async () => { await vistaAportes(caja); contar(); };
+    caja.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => intentar(async () => { await Datos.guardar("aportes", { id: b.dataset.ok, aprobado: !!b.dataset.valor }); await recargar(); }));
+    caja.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { if (confirm("¿Borrar este aporte? No se puede deshacer.")) intentar(async () => { await Datos.borrar("aportes", b.dataset.no); await recargar(); }); });
+  }
+
+  // Muestra en cada pestaña cuántos envíos esperan revisión.
+  const contar = () => [["aportes", "Comunidad"], ["comentarios", "Comentarios"]].forEach(([t, n]) => Datos.listar(t).then(fs => {
+    const b = app.querySelector(`[data-tab="${t}"]`), p = fs.filter(f => !f.aprobado).length;
+    if (b) b.textContent = p ? `${n} (${p} por revisar)` : n;
+  }, console.error));
+
   function panel() {
-    const tabs = { ...Object.fromEntries(Object.entries(TABLAS).map(([k, t]) => [k, t.nombre])), comentarios: "Comentarios", instagram: "Instagram" };
+    const tabs = { ...Object.fromEntries(Object.entries(TABLAS).map(([k, t]) => [k, t.nombre])), aportes: "Comunidad", comentarios: "Comentarios", instagram: "Instagram" };
     salir.hidden = !Datos.conectado;
     app.innerHTML = `${Datos.conectado ? "" : '<p class="modo"><strong>Modo de prueba.</strong> Lo que guardes queda solo en este navegador. Para publicar de verdad, conecta la base de datos siguiendo LEEME.md.</p>'}
       <div class="pestanas">${Object.entries(tabs).map(([k, n]) => `<button data-tab="${k}" aria-pressed="false">${n}</button>`).join("")}</div><div id="vista"></div>`;
@@ -99,11 +120,11 @@
       app.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === k));
       // Un contenedor nuevo por pestaña evita que una carga lenta pise a la siguiente.
       const caja = document.createElement("div"); document.getElementById("vista").replaceChildren(caja);
-      const v = k === "comentarios" ? vistaComentarios(caja) : k === "instagram" ? Instagram.vista(caja) : vistaTabla(caja, k);
+      const v = k === "aportes" ? vistaAportes(caja) : k === "comentarios" ? vistaComentarios(caja) : k === "instagram" ? Instagram.vista(caja) : vistaTabla(caja, k);
       v.catch(e => { console.error(e); caja.innerHTML = `<p class="estado mal">No se pudo cargar: ${esc(e.message)}</p>`; });
     };
     app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => ir(b.dataset.tab));
-    ir("libros");
+    ir("libros"); contar();
   }
 
   function ingreso() {

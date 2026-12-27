@@ -1,7 +1,7 @@
 // Lo único que necesitas editar a mano para personalizar y conectar el sitio.
 window.CONFIG = {
   nombre: "Santiago Subrayado",           // la última palabra lleva el trazo rojo
-  frase: "Libros leídos con calma y los rincones de Santiago donde dan ganas de quedarse un capítulo más.",
+  frase: "El punto de encuentro de quienes leen en Santiago: libros, librerías, cafés y autores por descubrir.",
   instagram: "",                          // tu usuario, sin @
 
   // Vacíos = modo de prueba (todo se guarda solo en este navegador).
