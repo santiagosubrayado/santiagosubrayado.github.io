@@ -28,6 +28,17 @@ window.EJEMPLOS = {
     id: "lugar-" + i, nombre: l[0], tipo: l[1], comuna: l[2], direccion: l[3], descripcion: l[4],
     foto: "", enlace: "", visitado: false, creado: new Date(2025, 0, 20 - i).toISOString()
   })),
+  // Aportes inventados, solo para el modo de prueba.
+  aportes: [
+    ["opinion", "Nocturno de Chile", "Roberto Bolaño", "Texto de muestra. Una noche entera de confesiones, sin un solo punto aparte. Lo leí de una sentada y al terminar volví a la primera página.", 5, "", []],
+    ["cafe", "Café Literario Bustamante", "Providencia", "Texto de muestra. Llega temprano y elige una mesa junto a la ventana.", null, "Av. General Bustamante 50", ["Con enchufes", "Wifi", "Terraza"]],
+    ["libreria", "Librería de ejemplo", "Ñuñoa", "Texto de muestra. Atienden personas que leen: dices qué te gustó la última vez y sales con tres libros que no conocías.", null, "", []],
+    ["autor", "Autora de ejemplo", "Cuentos de muestra", "Texto de muestra. Escribe sobre barrios que casi nunca aparecen en los libros.", null, "", []],
+    ["opinion", "Desolación", "Gabriela Mistral", "Texto de muestra. Para leer de a un poema por día.", 4, "", []]
+  ].map((a, i) => ({
+    id: "aporte-" + i, ejemplo: true, tipo: a[0], titulo: a[1], detalle: a[2], texto: a[3], puntaje: a[4], direccion: a[5], datos: a[6],
+    enlace: "", nombre: "Lector de ejemplo", aprobado: i < 4, creado: new Date(2025, 0, 20 - i).toISOString()
+  })),
   fotos: [],
   comentarios: []
 };
