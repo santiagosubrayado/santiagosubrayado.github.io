@@ -10,6 +10,10 @@
     e.replaceChildren(p.length ? p.join(" ") + " " : "", s);
   });
   document.querySelectorAll("[data-frase]").forEach(e => e.textContent = C.frase);
+  if (C.correo) document.querySelectorAll("[data-correo]").forEach(e => {
+    e.href = "mailto:" + C.correo; e.textContent = C.correo; e.hidden = false;
+    const li = e.closest("li"); if (li) li.hidden = false;
+  });
   if (C.instagram) {
     $("ig").href = "https://www.instagram.com/" + encodeURIComponent(C.instagram) + "/";
     $("ig").textContent = "Instagram @" + C.instagram; $("ig").hidden = false;
