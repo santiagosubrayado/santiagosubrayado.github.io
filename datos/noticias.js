@@ -1,12 +1,54 @@
 window.NOTICIAS = {
- "actualizado": "2026-12-27T05:24:15.542988+00:00",
+ "actualizado": "2026-12-27T16:58:55.714227+00:00",
  "items": [
   {
-   "titulo": "Por qué las superpotencias del mundo son más frágiles de lo que parecen",
-   "enlace": "https://www.bbc.com/mundo/articles/cw1llnn0jyqzo?at_medium=RSS&at_campaign=rss",
+   "titulo": "El mea culpa de Chomali por comunicaciones del Gobierno ante contaminación del río Mapocho: “Puede que el día uno no hayan sido las mejores”",
+   "enlace": "https://www.theclinic.cl/2026/12/27/el-mea-culpa-de-chomali-por-comunicaciones-del-gobierno-ante-contaminacion-del-rio-mapocho-puede-que-el-dia-uno-no-hayan-sido-las-mejores/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T16:35:05+00:00"
+  },
+  {
+   "titulo": "Israel mata al jefe militar de Hezbolá en un ataque aéreo cerca de Beirut",
+   "enlace": "https://www.bbc.com/mundo/articles/ck2003991qd9o?at_medium=RSS&at_campaign=rss",
    "fuente": "BBC Mundo",
    "seccion": "Actualidad",
-   "fecha": "2026-12-27T05:02:38+00:00"
+   "fecha": "2026-12-27T15:54:58+00:00"
+  },
+  {
+   "titulo": "El plan del Gobierno para abordar pernoctación de personas en situación de calle en el Aeropuerto de Santiago",
+   "enlace": "https://www.theclinic.cl/2026/12/27/el-plan-del-gobierno-para-abordar-pernoctacion-de-personas-en-situacion-de-calle-en-el-aeropuerto-de-santiago/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T15:14:24+00:00"
+  },
+  {
+   "titulo": "Ola de calor asociada al Niño deja 13 muertos en dos regiones en Bolivia mientras que en La Paz las lluvias causan la muerte de 9 personas",
+   "enlace": "https://www.bbc.com/mundo/articles/cq3dd58lex2go?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T14:12:31+00:00"
+  },
+  {
+   "titulo": "“Haría el llamado a trabajar en conjunto”: Ministro Mas por propuestas enviadas por Boric ante emergencia del Mapocho",
+   "enlace": "https://www.theclinic.cl/2026/12/27/haria-el-llamado-a-trabajar-en-conjunto-ministro-mas-por-propuestas-enviadas-por-boric-ante-emergencia-del-mapocho/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T13:49:40+00:00"
+  },
+  {
+   "titulo": "\"Mi padre me robó mi buen nombre y me dejó sólo la fama vacía de ser su hijo\": la verdadera historia de Christopher Robin, el niño que inspiró los libros de Winnie the Pooh",
+   "enlace": "https://www.bbc.com/mundo/articles/cm4gn21kpyd9o?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T13:01:29+00:00"
+  },
+  {
+   "titulo": "La fragilidad del progreso",
+   "enlace": "https://www.ciperchile.cl/2026/12/27/la-fragilidad-del-progreso/?utm_source=rss&utm_medium=rss&utm_campaign=la-fragilidad-del-progreso",
+   "fuente": "CIPER",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T11:04:30+00:00"
   },
   {
    "titulo": "Números reciclados, identidades expuestas",
@@ -37,41 +79,6 @@ window.NOTICIAS = {
    "fecha": "2026-12-26T23:02:51+00:00"
   },
   {
-   "titulo": "Un buque de guerra de EE.UU. es visto frente a las costas de Cuba en medio de tensiones con el gobierno de la isla",
-   "enlace": "https://www.bbc.com/mundo/articles/cke88e7l3572o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-26T22:44:01+00:00"
-  },
-  {
-   "titulo": "Experto advierte que contaminación del Mapocho puede detonar ecoansiedad y entrega claves para enfrentarla",
-   "enlace": "https://www.theclinic.cl/2026/12/26/experto-advierte-que-contaminacion-del-mapocho-puede-detonar-ecoansiedad-y-entrega-claves-para-enfrentarla/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-26T21:00:00+00:00"
-  },
-  {
-   "titulo": "Evaluar Estado de Catástrofe y compensaciones: Gabriel Boric contactó a Presidente Kast ante contaminación del río Mapocho",
-   "enlace": "https://www.theclinic.cl/2026/12/26/evaluar-estado-de-catastrofe-y-compensaciones-gabriel-boric-contacto-a-presidente-kast-para-apoyar-en-catastrofe-del-mapocho/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-26T20:52:21+00:00"
-  },
-  {
-   "titulo": "“Se trata de una familia de buena situación económica”: Fiscalía entregó detalles por muerte de niña de 2 años por desnutrición severa",
-   "enlace": "https://www.theclinic.cl/2026/12/26/se-trata-de-una-familia-de-buena-situacion-economica-fiscalia-entrego-detalles-por-muerte-de-nina-de-2-anos-por-desnutricion-severa/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-26T20:06:16+00:00"
-  },
-  {
-   "titulo": "\"¡Qué bello es vivir!\": por qué esta clásica película navideña estuvo en la mira del FBI",
-   "enlace": "https://www.bbc.com/mundo/articles/cqy0e6z64ln6o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-26T18:41:51+00:00"
-  },
-  {
    "titulo": "Acuerdo por US$ 5 mil millones entre Anglo American y Codelco queda en riesgo ante posible sanción a minera Los Bronces",
    "enlace": "https://www.ciperchile.cl/2026/12/26/acuerdo-por-us-5-mil-millones-entre-anglo-american-y-codelco-queda-en-riesgo-ante-posible-sancion-a-minera-los-bronces/?utm_source=rss&utm_medium=rss&utm_campaign=acuerdo-por-us-5-mil-millones-entre-anglo-american-y-codelco-queda-en-riesgo-ante-posible-sancion-a-minera-los-bronces",
    "fuente": "CIPER",
@@ -98,13 +105,6 @@ window.NOTICIAS = {
    "fuente": "Babelia, El País",
    "seccion": "Libros y cultura",
    "fecha": "2026-12-26T04:30:00+00:00"
-  },
-  {
-   "titulo": "Anglo American y el desastre de Los Bronces: una crisis de seguridad pública",
-   "enlace": "https://www.ciperchile.cl/2026/12/25/anglo-american-y-el-desastre-de-los-bronces-una-crisis-de-seguridad-publica/?utm_source=rss&utm_medium=rss&utm_campaign=anglo-american-y-el-desastre-de-los-bronces-una-crisis-de-seguridad-publica",
-   "fuente": "CIPER",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-25T22:34:14+00:00"
   },
   {
    "titulo": "Pilar Quintana: “Soy una escritora de la experiencia”",
