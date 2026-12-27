@@ -16,7 +16,7 @@ Edita `js/config.js`. Cambia también el nombre en las etiquetas `<title>` y `og
 ### 1. Base de datos (Supabase)
 
 1. Crea una cuenta y un proyecto en supabase.com.
-2. En **SQL Editor**, pega y ejecuta todo `supabase/esquema.sql`.
+2. En **SQL Editor**, pega y ejecuta todo `supabase/esquema.sql` y después `supabase/comunidad.sql`.
 3. En **Authentication > Users**, crea tu usuario con correo y una contraseña única.
 4. En la configuración de Authentication, desactiva los registros nuevos: solo tú necesitas cuenta.
 5. En **SQL Editor**, conviértete en administrador con tu correo:
@@ -36,6 +36,14 @@ El sitio conectado parte vacío. Lo guardado en modo de prueba no se traslada. E
 2. En **Settings > Pages**, elige publicar desde la rama principal.
 3. En **Actions**, ejecuta una vez "Actualizar noticias" para comprobar que funciona. Luego corre sola dos veces al día.
 
+## Comunidad
+
+Cualquier persona puede enviar una opinión, librería, café o autor emergente con el botón **Comparte con Santiago**, sin crear cuenta. Cada aporte queda oculto hasta que lo apruebes en la pestaña **Comunidad** del panel.
+
+- Para que un enlace abra directo el formulario, agrega `#comparte` al final de la dirección del sitio. Sirve para el perfil de Instagram.
+- Se aceptan hasta 60 aportes sin revisar por hora, como freno a envíos masivos.
+- Para ver cambios con datos de muestra sin tocar la base real, abre el sitio en tu computador con `index.html?prueba`. Con `?prueba=no` vuelve a la base real.
+
 ## Noticias
 
 Para actualizar los titulares a mano:
@@ -53,6 +61,8 @@ En el panel, la pestaña **Instagram** crea la imagen y el texto a partir de un 
 - **Reseña:** la portada frente a la cordillera, con base ciruela oscura.
 - **Cita:** fondo amarillo sol y la ciudad de libros abajo.
 - **Lugar:** tu foto arriba y papel claro abajo.
+- **Aporte de la comunidad:** la recomendación de un visitante, con su nombre y el color de su tipo.
+- **Pregunta a la comunidad:** una pregunta grande sobre la cordillera, para invitar a participar.
 - **Foto de perfil:** cordillera y ciudad de libros, en formato cuadrado.
 
 Alternar reseña, cita y lugar en ese orden forma columnas de color en la cuadrícula del perfil.

@@ -18,7 +18,7 @@
 <header class="barra">
   <a class="marca" href="#inicio" data-nombre>Santiago <span class="trazo">Subrayado</span></a>
   <nav aria-label="Principal">
-    <a href="#libros">Libros</a><a href="#lugares">Lugares</a><a href="#fotos">Fotos</a><a href="#noticias">Noticias</a>
+    <a href="#comunidad">Comunidad</a><a href="#libros">Libros</a><a href="#lugares">Lugares</a><a href="#fotos">Fotos</a><a href="#noticias">Noticias</a>
   </nav>
 </header>
 
@@ -27,13 +27,20 @@
   <svg class="paisaje" id="paisaje" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="portal-texto">
     <h1 data-nombre>Santiago <span class="trazo">Subrayado</span></h1>
-    <p class="frase" data-frase>Libros leídos con calma y los rincones de Santiago donde dan ganas de quedarse un capítulo más.</p>
-    <p class="acciones"><a class="boton" href="#libros">Ver los libros</a><a class="boton claro" href="#lugares">Dónde leer</a></p>
+    <p class="frase" data-frase>El punto de encuentro de quienes leen en Santiago: libros, librerías, cafés y autores por descubrir.</p>
+    <p class="acciones"><button class="boton" data-compartir>Comparte con Santiago</button><a class="boton claro" href="#comunidad">Ver recomendaciones</a></p>
   </div>
   <div class="ciudad" id="ciudad" role="group" aria-label="Ciudad de libros: cada lomo abre una reseña"></div>
 </section>
 
 <section class="banda noche" id="destacado" aria-label="Recomendación"></section>
+
+<section class="banda cielo" id="comunidad">
+  <div class="cabeza"><h2>Santiago recomienda</h2><button class="boton" data-compartir>Comparte con Santiago</button></div>
+  <div class="pestanas" id="filtro-aportes" role="group" aria-label="Filtrar aportes" hidden></div>
+  <div class="aportes" id="lista-aportes"></div>
+  <p class="mas"><button class="boton claro" id="mas-aportes" hidden>Ver más aportes</button></p>
+</section>
 
 <section class="banda papel" id="libros">
   <div class="cabeza"><h2>Libros leídos</h2><p id="cuenta" role="status"></p></div>
@@ -70,6 +77,34 @@
 </footer>
 
 <dialog id="ficha" aria-labelledby="ficha-titulo"><div id="ficha-cuerpo"></div></dialog>
+
+<dialog id="compartir" aria-labelledby="compartir-titulo">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <form class="f-aporte" id="f-aporte">
+    <h2 id="compartir-titulo">Comparte con Santiago</h2>
+    <fieldset class="tipos" id="a-tipos"><legend>¿Qué quieres recomendar?</legend></fieldset>
+    <label><span id="a-et-titulo"></span><input name="titulo" required maxlength="200"></label>
+    <label><span id="a-et-detalle"></span><input name="detalle" maxlength="200"></label>
+    <label data-para="opinion">¿Cuántas tazas le das?<select name="puntaje"><option value="5">5 tazas, imperdible</option><option value="4">4 tazas, muy bueno</option><option value="3">3 tazas, vale la pena</option><option value="2">2 tazas, con reparos</option><option value="1">1 taza, no era para mí</option></select></label>
+    <label data-para="libreria cafe">Dirección (opcional)<input name="direccion" maxlength="200"></label>
+    <fieldset class="marcas" data-para="cafe"><legend>¿Qué tiene?</legend>
+      <label class="marca-check"><input type="checkbox" name="datos" value="Silencioso"> Silencioso</label>
+      <label class="marca-check"><input type="checkbox" name="datos" value="Con enchufes"> Con enchufes</label>
+      <label class="marca-check"><input type="checkbox" name="datos" value="Mesas amplias"> Mesas amplias</label>
+      <label class="marca-check"><input type="checkbox" name="datos" value="Wifi"> Wifi</label>
+      <label class="marca-check"><input type="checkbox" name="datos" value="Terraza"> Terraza</label>
+    </fieldset>
+    <label><span id="a-et-texto"></span><textarea name="texto" required maxlength="1500"></textarea></label>
+    <label data-para="libreria cafe autor">Sitio web o Instagram (opcional)<input name="enlace" type="url" maxlength="300" pattern="https?://.+" placeholder="https://"></label>
+    <label>Tu nombre o apodo<input name="nombre" required maxlength="60" autocomplete="nickname"></label>
+    <div class="trampa" aria-hidden="true"><label>No llenar<input name="web" tabindex="-1" autocomplete="off"></label></div>
+    <div class="normas"><h3>Antes de enviar</h3><ul>
+      <li>Opina con respeto, aunque no te haya gustado, y avisa si cuentas el final.</li>
+      <li>Escribe con tus palabras, sin publicidad ni datos personales.</li>
+      <li>Revisamos cada aporte antes de publicarlo. También podemos compartirlo en nuestro Instagram con el nombre o apodo que escribas.</li></ul></div>
+    <button class="boton">Enviar aporte</button><p class="estado" role="status"></p>
+  </form>
+</dialog>
 
 <script src="js/config.js"></script>
 <script src="datos/ejemplos.js"></script>
