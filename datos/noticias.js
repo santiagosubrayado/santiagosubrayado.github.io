@@ -1,6 +1,13 @@
 window.NOTICIAS = {
- "actualizado": "2026-12-27T04:37:42.748075+00:00",
+ "actualizado": "2026-12-27T05:24:15.542988+00:00",
  "items": [
+  {
+   "titulo": "Por qué las superpotencias del mundo son más frágiles de lo que parecen",
+   "enlace": "https://www.bbc.com/mundo/articles/cw1llnn0jyqzo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T05:02:38+00:00"
+  },
   {
    "titulo": "Números reciclados, identidades expuestas",
    "enlace": "https://www.ciperchile.cl/2026/12/26/numero-reciclados-identidades-expuestas/?utm_source=rss&utm_medium=rss&utm_campaign=numero-reciclados-identidades-expuestas",
@@ -63,13 +70,6 @@ window.NOTICIAS = {
    "fuente": "BBC Mundo",
    "seccion": "Actualidad",
    "fecha": "2026-12-26T18:41:51+00:00"
-  },
-  {
-   "titulo": "La rareza evolutiva del hoacín, el \"pájaro apestoso\" amazónico que come como una vaca",
-   "enlace": "https://www.bbc.com/mundo/articles/cv988dnlr1ywo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-26T17:01:53+00:00"
   },
   {
    "titulo": "Acuerdo por US$ 5 mil millones entre Anglo American y Codelco queda en riesgo ante posible sanción a minera Los Bronces",
