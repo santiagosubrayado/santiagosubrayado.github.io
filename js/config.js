@@ -2,7 +2,7 @@
 window.CONFIG = {
   nombre: "Santiago Subrayado",           // la última palabra lleva el trazo rojo
   frase: "El punto de encuentro de quienes leen en Santiago: libros, librerías, cafés y autores por descubrir.",
-  instagram: "",                          // tu usuario, sin @
+  instagram: "santiagosubrayado.cl",      // tu usuario, sin @
   correo: "santiagosubrayado@gmail.com",  // contacto público; vacío = no se muestra
 
   // Vacíos = modo de prueba (todo se guarda solo en este navegador).

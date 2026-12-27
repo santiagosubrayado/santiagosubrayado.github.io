@@ -65,7 +65,7 @@ window.Instagram = (() => {
   function ciudad(x, base, W, alto, evitar = -1) {
     for (let a = 0, i = 0; a < W; i++) {
       const l = i % 2 === 0 ? misLibros[i / 2] : null, w = l ? 104 : 62 + i * 29 % 50, h = alto * (l ? .74 + i * 37 % 27 / 100 : .4 + i * 23 % 34 / 100);
-      let n = l ? U.tono(l.titulo) : (i * 3 + 1) % 5; if (n === evitar) n = 3;
+      let n = l ? U.tono(l.titulo) : (i * 3 + 1) % 5; if (n === evitar) n = evitar === 3 ? 2 : 3;
       const [f, c] = U.TAPAS[n], y = base - h;
       x.fillStyle = f; x.fillRect(a, y, w, h); x.fillStyle = "#0000002b"; x.fillRect(a, y, w * .14, h);
       x.fillStyle = c; x.fillRect(a, y + 20, w, 5); x.fillRect(a, base - 30, w, 5);
@@ -86,6 +86,36 @@ window.Instagram = (() => {
     }
   }
 
+  // Dibujos de línea en un cuadro de 24 x 24.
+  const ICONOS = {
+    libro: "M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zM12 6v14",
+    libreria: "M4 11v9h16v-9M2 11l2.5-7h15L22 11zM9 20v-5h6v5",
+    cafe: "M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2a2.5 2.5 0 0 1 0 5h-2M8 6V3M13 6V3",
+    autor: "M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4",
+    comunidad: "M3 5h18v11H11l-5 4v-4H3z"
+  };
+  function icono(x, cual, a, b, lado, color) {
+    x.save(); x.translate(a, b); x.scale(lado / 24, lado / 24); x.strokeStyle = color; x.lineWidth = 1.5; x.lineCap = x.lineJoin = "round";
+    x.stroke(new Path2D(ICONOS[cual])); x.restore();
+  }
+  // Varios párrafos con la misma letra. Los que empiezan con "1." llevan el número destacado.
+  function parrafos(x, texto, { px, py, ancho, alto, max, min = 32, color }) {
+    const ps = String(texto).split(/\n+/).map(p => p.trim()).filter(Boolean).map(p => { const n = p.match(/^(\d)[.)]\s+(.*)/); return n ? { n: n[1], t: n[2] } : { t: p }; });
+    let t = max, filas;
+    for (; ; t -= 2) {
+      x.font = `500 ${t}px ${S}`;
+      filas = ps.map(p => lineas(x, p.t, ancho - (p.n ? t * 1.5 : 0)));
+      if (t <= min || filas.reduce((s, f) => s + f.length * t * 1.24 + t * .55, 0) <= alto) break;
+    }
+    x.fillStyle = color; x.textBaseline = "top"; let y = py;
+    ps.forEach((p, i) => {
+      if (p.n) { x.font = `${t * 1.15}px ${TT}`; x.fillText(p.n, px, y - t * .08); }
+      x.font = `500 ${t}px ${S}`;
+      for (const l of filas[i]) { x.fillText(l, px + (p.n ? t * 1.5 : 0), y); y += t * 1.24; }
+      y += t * .55;
+    });
+  }
+
   async function dibujar(cv, tipo, o, alto) {
     const W = cv.width = 1080, H = cv.height = alto, x = cv.getContext("2d"), m = 90, historia = alto > 1500;
     // En historias, Instagram tapa los extremos: el contenido va más adentro.
@@ -99,7 +129,31 @@ window.Instagram = (() => {
     if (tipo === "perfil") {
       paisaje(x, 0, 0, W, H); ciudad(x, H, W, 460); return;
     }
-    if (tipo === "pregunta") {
+    if (tipo === "destacada") {
+      // Instagram recorta un círculo al centro: solo un dibujo grande.
+      const [f, c] = U.TAPAS[o.color], l = 400;
+      fondo(f); icono(x, o.icono, (W - l) / 2, H / 2 - l * .56, l, c);
+      trazo(x, W / 2 - 190, H / 2 + 220, 380, 16, o.color === 2 || o.color === 4 ? K.rojo : o.color ? K.vivo : K.sol); return;
+    }
+    if (tipo === "anuncio") {
+      const [f, c] = U.TAPAS[o.color], lomos = historia ? 560 : 330;
+      fondo(f); ciudad(x, H, W, lomos, o.color); pie = H - lomos - 130;
+      firma = c; linea = o.color === 2 || o.color === 4 ? K.rojo : o.color ? K.vivo : K.sol;
+      escribir(x, o.titulo, { px: m, py: y0, ancho: W - 2 * m, alto: o.texto ? H * .27 : pie - y0 - 80, max: 128, fuente: TT, color: c });
+      const y = subrayar(x, m, linea) + 34;
+      parrafos(x, o.texto, { px: m, py: y, ancho: W - 2 * m, alto: pie - y - 10, max: historia ? 64 : 56, color: c });
+    } else if (tipo === "invitacion") {
+      fondo(K.papel);
+      escribir(x, o.titulo, { px: m, py: y0, ancho: W - 2 * m, alto: 250, max: 112, fuente: TT, color: K.noche });
+      const y = subrayar(x, m, linea) + 40, h = (pie - 90 - y) / 2, w = W / 2;
+      [["libro", "Un libro", 3], ["libreria", "Una librería", 1], ["cafe", "Un café", 2], ["autor", "Una nueva voz", 0]].forEach(([i, t, n], k) => {
+        const [f, c] = U.TAPAS[n], a = k % 2 * w, b = y + (k >> 1) * h, l = Math.min(190, h * .46);
+        x.fillStyle = f; x.fillRect(a, b, w, h);
+        icono(x, i, a + (k % 2 ? 60 : m), b + h * .16, l, c);
+        escribir(x, t, { px: a + (k % 2 ? 60 : m), py: b + h * .7, ancho: w - m - 50, alto: 64, max: 54, fuente: TT, color: c });
+      });
+      escribir(x, "Compártelo en el enlace del perfil", { px: m, py: pie - 62, ancho: W - 2 * m, alto: 60, max: 46, fuente: S, estilo: "700", color: K.noche });
+    } else if (tipo === "pregunta") {
       const lomos = historia ? 620 : 430; pie = H - lomos - 130;
       paisaje(x, 0, 0, W, H); ciudad(x, H, W, lomos); firma = K.papel; linea = K.vivo;
       escribir(x, o.titulo, { px: m, py: y0 + 20, ancho: W - 2 * m, alto: H * .34, max: 116, fuente: TT, color: K.noche });
@@ -151,6 +205,9 @@ window.Instagram = (() => {
   const etiqueta = s => "#" + String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join("");
   function leyenda(tipo, o) {
     if (tipo === "perfil") return `${CONFIG.nombre}\n${CONFIG.frase}`;
+    if (tipo === "destacada") return o.titulo;
+    if (tipo === "anuncio") return `${o.titulo}\n\n${o.texto}\n\n#LeerEnSantiago #SantiagoDeChile #BookstagramChile`;
+    if (tipo === "invitacion") return `${o.titulo}\n\nUn libro que te movió algo, una librería que hay que conocer, un café donde se lee bien o alguien que recién publica. Compártelo en el enlace del perfil, sin crear cuenta, y lo publicaremos con tu nombre o apodo.\n\n#LeerEnSantiago #SantiagoDeChile #BookstagramChile #LibreriasDeSantiago`;
     if (tipo === "pregunta") return `${o.titulo}\n\nCuéntanos en el enlace del perfil. Las mejores respuestas aparecerán en ${CONFIG.nombre}.\n\n#LeerEnSantiago #SantiagoDeChile #BookstagramChile`;
     if (tipo === "aporte") return `${o.titulo}\n${U.APORTES[o.tipo].sub(o)}\n\n«${o.texto}»\n\n${o.tipo === "opinion" ? "Opina" : "Recomienda"} ${o.nombre}, de nuestra comunidad.\nComparte la tuya en el enlace del perfil.\n\n#LeerEnSantiago #SantiagoDeChile #BookstagramChile ${etiqueta(o.tipo === "opinion" ? o.detalle : o.titulo)}`;
     if (tipo === "lugar") return `${o.nombre}\n${[o.direccion, o.comuna].filter(Boolean).join(", ")}\n\n${o.descripcion || ""}\n\n¿Qué libro llevarías?\n\n#LeerEnSantiago #SantiagoDeChile #CafesDeSantiago ${etiqueta(o.comuna)}`;
@@ -162,29 +219,41 @@ window.Instagram = (() => {
     const aportes = todos.filter(a => a.aprobado && U.APORTES[a.tipo]);
     misLibros = libros;
     caja.innerHTML = `<div class="dos"><div class="caja"><h2>Crear publicación</h2>
-      <label>Plantilla<select id="ig-tipo"><option value="resena">Reseña de libro</option><option value="cita">Cita de libro</option><option value="lugar">Lugar para leer</option><option value="aporte">Aporte de la comunidad</option><option value="pregunta">Pregunta a la comunidad</option><option value="perfil">Foto de perfil</option></select></label>
+      <label>Plantilla<select id="ig-tipo"><option value="resena">Reseña de libro</option><option value="cita">Cita de libro</option><option value="lugar">Lugar para leer</option><option value="aporte">Aporte de la comunidad</option><option value="pregunta">Pregunta a la comunidad</option><option value="invitacion">Invitación a participar</option><option value="anuncio">Texto libre</option><option value="destacada">Portada de historia destacada</option><option value="perfil">Foto de perfil</option></select></label>
       <label>Contenido<select id="ig-item"></select></label>
       <label id="ig-propia" hidden>O escribe tu pregunta<input id="ig-pregunta" maxlength="120"></label>
+      <div id="ig-libre" class="f-comentario" style="margin:0" hidden><label>Título<input id="ig-titulo" maxlength="80"></label>
+      <label>Texto (una idea por línea; con «1.» se numeran)<textarea id="ig-cuerpo" maxlength="320"></textarea></label>
+      <label>Color<select id="ig-color"><option value="0">Rojo</option><option value="1">Petróleo</option><option value="2">Amarillo sol</option><option value="3">Ciruela</option><option value="4">Papel</option></select></label></div>
       <label>Formato<select id="ig-alto"><option value="1350">Publicación (1080 × 1350)</option><option value="1920">Historia (1080 × 1920)</option></select></label>
       <label>Texto para acompañar<textarea id="ig-texto" style="min-height:230px"></textarea></label>
       <div class="acciones"><button class="boton" id="ig-bajar">Descargar imagen</button><button class="boton claro" id="ig-copiar">Copiar texto</button></div><p class="estado" id="estado" role="status"></p></div>
       <canvas id="ig-lienzo" width="1080" height="1350" role="img" aria-label="Vista previa de la publicación"></canvas></div>`;
     const q = s => caja.querySelector("#ig-" + s), cv = q("lienzo"), estado = caja.querySelector("#estado");
     const preguntas = ["¿En qué café de Santiago se lee mejor?", "¿Qué librería de barrio hay que conocer?", "¿Qué libro prestaste y nunca volvió?", "¿Qué autora chilena nueva hay que leer?", "¿Qué libro te cambió el año?"].map(titulo => ({ titulo }));
-    const lista = () => ({ lugar: lugares, aporte: aportes, pregunta: preguntas, perfil: [{ nombre: CONFIG.nombre }] })[q("tipo").value] || libros;
+    const anuncios = [
+      { titulo: "Hola, Santiago lector", texto: "Este es un punto de encuentro para quienes leen en la ciudad.\nLibros, librerías, cafés y autores por descubrir, recomendados por personas como tú.", color: 0 },
+      { titulo: "Cómo participar", texto: "1. Entra al enlace del perfil.\n2. Elige un libro, librería, café o autor.\n3. Cuéntanos por qué lo recomiendas. Lo revisamos y lo publicamos.", color: 1 },
+      { titulo: "Tu título aquí", texto: "Escribe aquí tu mensaje.", color: 3 }];
+    const destacadas = [["Libros", "libro", 3], ["Librerías", "libreria", 1], ["Cafés", "cafe", 2], ["Autores", "autor", 0], ["Comunidad", "comunidad", 4]].map(([titulo, icono, color]) => ({ titulo, icono, color }));
+    const lista = () => ({ anuncio: anuncios, destacada: destacadas, invitacion: [{ titulo: "¿Qué quieres recomendar?" }], lugar: lugares, aporte: aportes, pregunta: preguntas, perfil: [{ nombre: CONFIG.nombre }] })[q("tipo").value] || libros;
     let turno = 0;
     const pintar = async () => {
-      const propia = q("tipo").value === "pregunta" && q("pregunta").value.trim();
-      const o = propia ? { titulo: propia } : lista()[q("item").value], n = ++turno; if (!o) { estado.textContent = "Primero agrega contenido en el panel."; return; }
+      const tipo = q("tipo").value, propia = tipo === "pregunta" && q("pregunta").value.trim();
+      const o = tipo === "anuncio" ? { titulo: q("titulo").value.trim() || "Tu título", texto: q("cuerpo").value.trim(), color: +q("color").value } : propia ? { titulo: propia } : lista()[q("item").value], n = ++turno; if (!o) { estado.textContent = "Primero agrega contenido en el panel."; return; }
       estado.textContent = "";
-      const tmp = document.createElement("canvas"); await dibujar(tmp, q("tipo").value, o, q("tipo").value === "perfil" ? 1080 : +q("alto").value);
+      const tmp = document.createElement("canvas"); await dibujar(tmp, q("tipo").value, o, ({ perfil: 1080, destacada: 1920 })[q("tipo").value] || +q("alto").value);
       if (n !== turno) return;
       cv.width = tmp.width; cv.height = tmp.height; cv.getContext("2d").drawImage(tmp, 0, 0);
       q("texto").value = leyenda(q("tipo").value, o);
     };
-    const llenar = () => { q("propia").hidden = q("tipo").value !== "pregunta"; q("item").innerHTML = lista().map((o, i) => `<option value="${i}">${esc(o.titulo || o.nombre)}</option>`).join(""); return pintar(); };
-    q("tipo").onchange = llenar; q("alto").onchange = q("pregunta").oninput = pintar;
-    q("item").onchange = () => { q("pregunta").value = ""; pintar(); };
+    const copiarLibre = () => {
+      const o = q("tipo").value === "anuncio" && lista()[q("item").value]; if (!o) return;
+      q("titulo").value = o.titulo; q("cuerpo").value = o.texto; q("color").value = o.color;
+    };
+    const llenar = () => { q("propia").hidden = q("tipo").value !== "pregunta"; q("libre").hidden = q("tipo").value !== "anuncio"; q("item").innerHTML = lista().map((o, i) => `<option value="${i}">${esc(o.titulo || o.nombre)}</option>`).join(""); copiarLibre(); return pintar(); };
+    q("tipo").onchange = llenar; q("alto").onchange = q("color").onchange = q("pregunta").oninput = q("titulo").oninput = q("cuerpo").oninput = pintar;
+    q("item").onchange = () => { q("pregunta").value = ""; copiarLibre(); pintar(); };
     q("bajar").onclick = () => cv.toBlob(b => {
       const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `instagram-${q("tipo").value}-${Date.now()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     });
