@@ -16,7 +16,7 @@
   });
   if (C.instagram) {
     $("ig").href = "https://www.instagram.com/" + encodeURIComponent(C.instagram) + "/";
-    $("ig").textContent = "Instagram @" + C.instagram; $("ig").hidden = false;
+    ($("ig").querySelector("span") || $("ig")).textContent = "Instagram @" + C.instagram; $("ig").hidden = false;
   }
 
   /* ---------- libros ---------- */
