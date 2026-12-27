@@ -1,0 +1,171 @@
+// Crea imágenes para Instagram con la misma identidad del sitio.
+window.Instagram = (() => {
+  const { esc } = U;
+  const K = { papel: "#fff8f1", sol: "#ffd98f", noche: "#4a1a44", ciruela: "#75356b", rojo: "#d0193a", vivo: "#ff5a70" };
+  let misLibros = [];
+  const T = "Sanchez, Rockwell, Georgia, serif", TT = '"Alfa Slab One", Rockwell, Georgia, serif', S = '"Alegreya Sans", "Segoe UI", sans-serif';
+
+  const cargar = src => new Promise(ok => {
+    if (!src) return ok(null);
+    const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src;
+  });
+
+  function lineas(x, texto, ancho) {
+    const r = []; let l = "";
+    for (const p of String(texto).split(/\s+/)) { const n = l ? l + " " + p : p; if (x.measureText(n).width > ancho && l) { r.push(l); l = p; } else l = n; }
+    return l ? [...r, l] : r;
+  }
+  // Escribe achicando la letra hasta que quepa. Devuelve dónde termina.
+  function escribir(x, texto, { px, py, ancho, alto, max, min = 26, fuente = T, color, estilo = "" }) {
+    let t = max, ls;
+    for (; ; t -= 2) {
+      x.font = `${estilo} ${t}px ${fuente}`; ls = lineas(x, texto, ancho);
+      if (t <= min || (ls.length * t * 1.14 <= alto && ls.every(l => x.measureText(l).width <= ancho))) break;
+    }
+    const caben = Math.max(1, Math.floor(alto / (t * 1.14)));
+    if (ls.length > caben) { ls = ls.slice(0, caben); ls[caben - 1] = ls[caben - 1].replace(/[.,;:]?$/, "…"); }
+    x.fillStyle = color; x.textBaseline = "top";
+    ls.forEach((l, i) => x.fillText(l, px, py + i * t * 1.14));
+    const fin = py + ls.length * t * 1.14;
+    x.ultima = { ancho: x.measureText(ls[ls.length - 1] || "").width, fin, t };
+    return fin;
+  }
+  // El sello de la marca: un trazo de lápiz de ida y vuelta.
+  function trazo(x, a, b, w, grosor, color) {
+    x.save(); x.strokeStyle = color; x.lineWidth = grosor; x.lineCap = x.lineJoin = "round"; x.beginPath();
+    x.moveTo(a, b); x.bezierCurveTo(a + w * .3, b - grosor, a + w * .7, b - grosor, a + w, b - grosor * .4);
+    x.bezierCurveTo(a + w * .65, b, a + w * .35, b + grosor * .6, a + w * .13, b + grosor * 1.7);
+    x.bezierCurveTo(a + w * .4, b + grosor, a + w * .65, b + grosor, a + w * .87, b + grosor * 1.5); x.stroke(); x.restore();
+  }
+  function subrayar(x, px, color) { const u = x.ultima, g = Math.max(6, u.t * .085); trazo(x, px, u.fin + g * .2, u.ancho, g, color); return u.fin + g * 2.6; }
+  function cubrir(x, img, a, b, w, h) {
+    const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k;
+    x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, a, b, w, h);
+  }
+  function portada(x, l, img, a, b, w) {
+    const h = w * 1.5;
+    x.fillStyle = "#3a133666"; x.fillRect(a + 24, b + 30, w, h);
+    if (img) return cubrir(x, img, a, b, w, h);
+    const [f, c] = U.TAPAS[U.tono(l.titulo)];
+    x.fillStyle = f; x.fillRect(a, b, w, h); x.fillStyle = "#0003"; x.fillRect(a, b, w * .05, h);
+    escribir(x, l.titulo, { px: a + w * .14, py: b + h * .08, ancho: w * .76, alto: h * .6, max: w * .15, color: c });
+    escribir(x, l.autor, { px: a + w * .14, py: b + h * .84, ancho: w * .76, alto: h * .12, max: w * .075, min: 16, fuente: S, color: c });
+  }
+  // El mismo paisaje de la web, recortado a la zona pedida.
+  function paisaje(x, a, b, w, h) {
+    x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip();
+    const g = x.createLinearGradient(0, b, 0, b + h); g.addColorStop(0, "#f48a7c"); g.addColorStop(.45, "#fbb795"); g.addColorStop(1, "#ffd3a3");
+    x.fillStyle = g; x.fillRect(a, b, w, h);
+    const k = Math.max(w / 1440, h / 760), tx = Math.max(a + w - 1440 * k, Math.min(a, a + w / 2 - 1010 * k));
+    x.translate(tx, b + h - 760 * k); x.scale(k, k);
+    for (const c of U.paisaje()) { x.fillStyle = c.f; if (c.sol) { x.beginPath(); x.arc(...c.sol, 0, 7); x.fill(); } else x.fill(new Path2D(c.d)); }
+    x.restore();
+  }
+  // Ciudad de libros: lomos con los títulos del catálogo, apoyados en "base".
+  function ciudad(x, base, W, alto, evitar = -1) {
+    for (let a = 0, i = 0; a < W; i++) {
+      const l = i % 2 === 0 ? misLibros[i / 2] : null, w = l ? 104 : 62 + i * 29 % 50, h = alto * (l ? .74 + i * 37 % 27 / 100 : .4 + i * 23 % 34 / 100);
+      let n = l ? U.tono(l.titulo) : (i * 3 + 1) % 5; if (n === evitar) n = 3;
+      const [f, c] = U.TAPAS[n], y = base - h;
+      x.fillStyle = f; x.fillRect(a, y, w, h); x.fillStyle = "#0000002b"; x.fillRect(a, y, w * .14, h);
+      x.fillStyle = c; x.fillRect(a, y + 20, w, 5); x.fillRect(a, base - 30, w, 5);
+      if (l) {
+        x.save(); x.translate(a + w * .57, base - 50); x.rotate(-Math.PI / 2); x.textBaseline = "middle";
+        let t = 40, s = l.titulo; do { t -= 2; x.font = `${t}px ${T}`; } while (t > 20 && x.measureText(s).width > h - 100);
+        while (s.length > 4 && x.measureText(s + "…").width > h - 90) s = s.slice(0, -1);
+        x.fillText(s === l.titulo ? s : s.trim() + "…", 0, 0); x.restore();
+      }
+      a += w + 6;
+    }
+  }
+  function puntos(x, n, a, b, color) {
+    for (let i = 0; i < 5; i++) {
+      const p = new Path2D("M3 3h14v8a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 5h2a3 3 0 0 1 0 6h-2");
+      x.save(); x.translate(a + i * 66, b); x.scale(2.4, 2.4); x.strokeStyle = x.fillStyle = color; x.lineWidth = 1.8;
+      if (i < n) x.fill(p); x.stroke(p); x.restore();
+    }
+  }
+
+  async function dibujar(cv, tipo, o, alto) {
+    const W = cv.width = 1080, H = cv.height = alto, x = cv.getContext("2d"), m = 90, historia = alto > 1500;
+    // En historias, Instagram tapa los extremos: el contenido va más adentro.
+    const y0 = historia ? 260 : 90;
+    let pie = H - (historia ? 300 : 130);
+    await Promise.all(['60px "Alfa Slab One"', "60px Sanchez", "italic 60px Sanchez", '40px "Alegreya Sans"', '700 40px "Alegreya Sans"'].map(f => document.fonts.load(f))).catch(() => {});
+    const src = tipo === "lugar" ? o.foto : o.portada, img = await cargar(U.imagen(src) ? src : "");
+    const fondo = c => { x.fillStyle = c; x.fillRect(0, 0, W, H); };
+    let firma = K.noche, linea = K.rojo;
+
+    if (tipo === "perfil") {
+      paisaje(x, 0, 0, W, H); ciudad(x, H, W, 460); return;
+    }
+    if (tipo === "resena") {
+      const corte = H * .58; firma = K.papel; linea = K.vivo;
+      fondo(K.noche); paisaje(x, 0, 0, W, corte);
+      const w = Math.min(500, (H * .62 - y0) / 1.5);
+      portada(x, o, img, m, y0, w);
+      let y = Math.max(corte, y0 + w * 1.5) + 56;
+      escribir(x, o.titulo, { px: m, py: y, ancho: W - 2 * m, alto: pie - y - 190, max: 84, fuente: TT, color: K.papel });
+      y = subrayar(x, m, linea);
+      y = escribir(x, o.autor, { px: m, py: y + 8, ancho: W - 2 * m, alto: 60, max: 44, fuente: S, color: K.papel });
+      puntos(x, o.puntaje, m, y + 18, K.sol);
+    } else if (tipo === "cita") {
+      const lomos = historia ? 600 : 410, piso = H - lomos;
+      fondo(K.sol); ciudad(x, H, W, lomos, 2); pie = piso - 130;
+      x.fillStyle = K.rojo; x.font = `260px ${TT}`; x.textBaseline = "top"; x.fillText("«", m - 10, y0 - 80);
+      escribir(x, o.cita || "Agrega una cita a este libro desde el panel.", { px: m, py: y0 + 190, ancho: W - 2 * m, alto: pie - 130 - y0 - 200, max: 88, fuente: TT, color: K.noche });
+      const y = escribir(x, o.titulo, { px: m, py: pie - 110, ancho: W - 2 * m, alto: 58, max: 44, color: K.noche });
+      escribir(x, o.autor, { px: m, py: y + 2, ancho: W - 2 * m, alto: 48, max: 36, fuente: S, color: K.noche });
+    } else {
+      const corte = H * .54;
+      fondo(K.papel);
+      if (img) cubrir(x, img, 0, 0, W, corte); else paisaje(x, 0, 0, W, corte);
+      escribir(x, o.nombre, { px: m, py: corte + 50, ancho: W - 2 * m, alto: 200, max: 84, fuente: TT, color: K.noche });
+      let y = subrayar(x, m, linea);
+      y = escribir(x, [o.direccion, o.comuna].filter(Boolean).join(", "), { px: m, py: y + 10, ancho: W - 2 * m, alto: 55, max: 40, fuente: S, estilo: "700", color: K.rojo });
+      escribir(x, o.descripcion, { px: m, py: y + 14, ancho: W - 2 * m, alto: Math.max(50, pie - y - 40), max: 42, min: 32, fuente: S, color: K.noche });
+    }
+    const marca = CONFIG.nombre.trim(), ult = marca.split(/\s+/).pop();
+    x.fillStyle = firma; x.font = `34px ${TT}`; x.textBaseline = "top"; x.fillText(marca, m, pie + 40);
+    const total = x.measureText(marca).width, w = x.measureText(ult).width;
+    trazo(x, m + total - w, pie + 86, w, 4, linea);
+  }
+
+  const etiqueta = s => "#" + String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join("");
+  function leyenda(tipo, o) {
+    if (tipo === "perfil") return `${CONFIG.nombre}\n${CONFIG.frase}`;
+    if (tipo === "lugar") return `${o.nombre}\n${[o.direccion, o.comuna].filter(Boolean).join(", ")}\n\n${o.descripcion || ""}\n\n¿Qué libro llevarías?\n\n#LeerEnSantiago #SantiagoDeChile #CafesDeSantiago ${etiqueta(o.comuna)}`;
+    return `${tipo === "cita" && o.cita ? `«${o.cita}»\n\n` : ""}${o.titulo}, de ${o.autor}\n${o.puntaje} de 5 tazas\n\n${o.resena || ""}${o.recomendado_para ? `\n\nIdeal para: ${o.recomendado_para}` : ""}\n\n¿Ya lo leíste?\n\n#LeerEnSantiago #BookstagramChile #LibrosRecomendados ${etiqueta(o.autor)}`;
+  }
+
+  async function vista(caja) {
+    const [libros, lugares] = await Promise.all([Datos.listar("libros"), Datos.listar("lugares")]);
+    misLibros = libros;
+    caja.innerHTML = `<div class="dos"><div class="caja"><h2>Crear publicación</h2>
+      <label>Plantilla<select id="ig-tipo"><option value="resena">Reseña de libro</option><option value="cita">Cita de libro</option><option value="lugar">Lugar para leer</option><option value="perfil">Foto de perfil</option></select></label>
+      <label>Contenido<select id="ig-item"></select></label>
+      <label>Formato<select id="ig-alto"><option value="1350">Publicación (1080 × 1350)</option><option value="1920">Historia (1080 × 1920)</option></select></label>
+      <label>Texto para acompañar<textarea id="ig-texto" style="min-height:230px"></textarea></label>
+      <div class="acciones"><button class="boton" id="ig-bajar">Descargar imagen</button><button class="boton claro" id="ig-copiar">Copiar texto</button></div><p class="estado" id="estado" role="status"></p></div>
+      <canvas id="ig-lienzo" width="1080" height="1350" role="img" aria-label="Vista previa de la publicación"></canvas></div>`;
+    const q = s => caja.querySelector("#ig-" + s), cv = q("lienzo"), estado = caja.querySelector("#estado");
+    const lista = () => ({ lugar: lugares, perfil: [{ nombre: CONFIG.nombre }] })[q("tipo").value] || libros;
+    let turno = 0;
+    const pintar = async () => {
+      const o = lista()[q("item").value], n = ++turno; if (!o) { estado.textContent = "Primero agrega contenido en el panel."; return; }
+      estado.textContent = "";
+      const tmp = document.createElement("canvas"); await dibujar(tmp, q("tipo").value, o, q("tipo").value === "perfil" ? 1080 : +q("alto").value);
+      if (n !== turno) return;
+      cv.width = tmp.width; cv.height = tmp.height; cv.getContext("2d").drawImage(tmp, 0, 0);
+      q("texto").value = leyenda(q("tipo").value, o);
+    };
+    const llenar = () => { q("item").innerHTML = lista().map((o, i) => `<option value="${i}">${esc(o.titulo || o.nombre)}</option>`).join(""); return pintar(); };
+    q("tipo").onchange = llenar; q("item").onchange = q("alto").onchange = pintar;
+    q("bajar").onclick = () => cv.toBlob(b => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `instagram-${q("tipo").value}-${Date.now()}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    q("copiar").onclick = () => navigator.clipboard.writeText(q("texto").value).then(() => estado.textContent = "Texto copiado.", () => { q("texto").select(); estado.textContent = "Selecciona y copia el texto con Ctrl+C."; });
+    await llenar();
+  }
+  return { vista };
+})();
