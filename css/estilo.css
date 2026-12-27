@@ -119,7 +119,7 @@ textarea { min-height: 120px; resize: vertical; }
 .noticias small { display: block; font-size: 15px; color: var(--suave); margin-top: 3px; }
 
 .pie { background: var(--rojo); color: #fff; padding: 36px max(5vw, 16px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; align-items: center; }
-.pie p { margin: 0; display: flex; gap: 22px; } .pie .marca { display: block; font-size: 26px; } .pie :focus-visible { outline-color: #fff; }
+.pie p { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; } .pie a, .normas a { overflow-wrap: anywhere; } .pie .marca { display: block; font-size: 26px; } .pie :focus-visible { outline-color: #fff; }
 
 /* ficha de libro */
 dialog { width: min(900px, calc(100vw - 24px)); max-height: 92dvh; border: 0; border-radius: 8px; padding: 0; background: var(--papel); color: var(--tinta); }
