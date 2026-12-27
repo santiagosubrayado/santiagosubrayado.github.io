@@ -7,7 +7,7 @@ Sitio para catalogar lecturas, recomendar lugares para leer en Santiago y compar
 Abre `index.html` con doble clic. El panel está en `panel.html`.
 Mientras no conectes la base de datos, el sitio funciona en **modo de prueba**: lo que guardes queda solo en ese navegador.
 
-## Cambiar nombre, frase o Instagram
+## Cambiar nombre, frase, correo o Instagram
 
 Edita `js/config.js`. Cambia también el nombre en las etiquetas `<title>` y `og:title` de `index.html`: es lo que muestran Google y WhatsApp.
 
