@@ -1,0 +1,19 @@
+# Actualiza los titulares dos veces al día cuando el proyecto está en GitHub.
+name: Actualizar noticias
+on:
+  schedule:
+    - cron: "17 10,22 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 herramientas/actualizar_noticias.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/noticias.js
+          git diff --cached --quiet || (git commit -m "Actualizar noticias" && git push)
