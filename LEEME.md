@@ -63,6 +63,7 @@ En el panel, la pestaña **Instagram** crea la imagen y el texto a partir de un 
 - **Lugar:** tu foto arriba y papel claro abajo.
 - **Aporte de la comunidad:** la recomendación de un visitante, con su nombre y el color de su tipo.
 - **Pregunta a la comunidad:** una pregunta grande sobre la cordillera, para invitar a participar.
+- **Invitación a participar**, **Texto libre** (tu mensaje y color) y **Portada de historia destacada**.
 - **Foto de perfil:** cordillera y ciudad de libros, en formato cuadrado.
 
 Alternar reseña, cita y lugar en ese orden forma columnas de color en la cuadrícula del perfil.
