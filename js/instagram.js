@@ -3,7 +3,7 @@ window.Instagram = (() => {
   const { esc } = U;
   const K = { papel: "#fff8f1", sol: "#ffd98f", noche: "#4a1a44", ciruela: "#75356b", rojo: "#d0193a", vivo: "#ff5a70" };
   let misLibros = [];
-  const T = "Sanchez, Rockwell, Georgia, serif", TT = '"Alfa Slab One", Rockwell, Georgia, serif', S = '"Alegreya Sans", "Segoe UI", sans-serif';
+  const T = "Gloock, Georgia, serif", TT = T, S = '"Instrument Sans", "Segoe UI", sans-serif';
 
   const cargar = src => new Promise(ok => {
     if (!src) return ok(null);
@@ -37,7 +37,7 @@ window.Instagram = (() => {
     x.bezierCurveTo(a + w * .65, b, a + w * .35, b + grosor * .6, a + w * .13, b + grosor * 1.7);
     x.bezierCurveTo(a + w * .4, b + grosor, a + w * .65, b + grosor, a + w * .87, b + grosor * 1.5); x.stroke(); x.restore();
   }
-  function subrayar(x, px, color) { const u = x.ultima, g = Math.max(6, u.t * .085); trazo(x, px, u.fin + g * .2, u.ancho, g, color); return u.fin + g * 2.6; }
+  function subrayar(x, px, color) { const u = x.ultima, g = Math.max(6, u.t * .085); trazo(x, px, u.fin + g * 1.1, u.ancho, g, color); return u.fin + g * 3.6; }
   function cubrir(x, img, a, b, w, h) {
     const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k;
     x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, a, b, w, h);
@@ -51,6 +51,22 @@ window.Instagram = (() => {
     escribir(x, l.titulo, { px: a + w * .14, py: b + h * .08, ancho: w * .76, alto: h * .6, max: w * .15, color: c });
     escribir(x, l.autor, { px: a + w * .14, py: b + h * .84, ancho: w * .76, alto: h * .12, max: w * .075, min: 16, fuente: S, color: c });
   }
+  // Sombra corta entre capas y fibra: todo parece papel recortado.
+  function sombra(x, n) { x.shadowColor = n ? "#2b0b2666" : "#0000"; x.shadowBlur = n * 1.6; x.shadowOffsetX = n * .4; x.shadowOffsetY = n * .7; }
+  function recorte(x, puntos, color) {
+    sombra(x, 9); x.fillStyle = color; x.beginPath(); puntos.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.fill(); sombra(x, 0);
+  }
+  // Círculo cortado con tijera: lados cortos y desparejos.
+  const disco = (cx, cy, r, n = 22) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, q = r * (1 + (i * 37 % 11 - 5) / 220); return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; });
+  let fibra;
+  function papel(x, W, H) {
+    if (!fibra) {
+      fibra = document.createElement("canvas"); fibra.width = fibra.height = 256; const f = fibra.getContext("2d"), d = f.createImageData(256, 256);
+      for (let i = 0; i < d.data.length; i += 4) { const v = Math.random(); d.data[i] = d.data[i + 1] = d.data[i + 2] = v > .5 ? 255 : 40; d.data[i + 3] = Math.abs(v - .5) * 52; }
+      f.putImageData(d, 0, 0);
+    }
+    x.save(); x.scale(1.7, 1.7); x.fillStyle = x.createPattern(fibra, "repeat"); x.fillRect(0, 0, W, H); x.restore();
+  }
   // El mismo paisaje de la web, recortado a la zona pedida.
   function paisaje(x, a, b, w, h) {
     x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip();
@@ -58,7 +74,7 @@ window.Instagram = (() => {
     x.fillStyle = g; x.fillRect(a, b, w, h);
     const k = Math.max(w / 1440, h / 760), tx = Math.max(a + w - 1440 * k, Math.min(a, a + w / 2 - 1010 * k));
     x.translate(tx, b + h - 760 * k); x.scale(k, k);
-    for (const c of U.paisaje()) { x.fillStyle = c.f; if (c.sol) { x.beginPath(); x.arc(...c.sol, 0, 7); x.fill(); } else x.fill(new Path2D(c.d)); }
+    sombra(x, 7); for (const c of U.paisaje()) { x.fillStyle = c.f; if (c.sol) { x.beginPath(); x.arc(...c.sol, 0, 7); x.fill(); } else x.fill(new Path2D(c.d)); }
     x.restore();
   }
   // Ciudad de libros: lomos con los títulos del catálogo, apoyados en "base".
@@ -67,8 +83,10 @@ window.Instagram = (() => {
       const l = i % 2 === 0 ? misLibros[i / 2] : null, w = l ? 104 : 62 + i * 29 % 50, h = alto * (l ? .74 + i * 37 % 27 / 100 : .4 + i * 23 % 34 / 100);
       let n = l ? U.tono(l.titulo) : (i * 3 + 1) % 5; if (n === evitar) n = evitar === 3 ? 2 : 3;
       const [f, c] = U.TAPAS[n], y = base - h;
-      x.fillStyle = f; x.fillRect(a, y, w, h); x.fillStyle = "#0000002b"; x.fillRect(a, y, w * .14, h);
-      x.fillStyle = c; x.fillRect(a, y + 20, w, 5); x.fillRect(a, base - 30, w, 5);
+      // Cada lomo va cortado un poco chueco.
+      const q = (i * 53 % 13 - 6), e = (i * 31 % 7 - 3);
+      sombra(x, 7); x.fillStyle = f; x.beginPath(); x.moveTo(a + e, y + q); x.lineTo(a + w + e, y - q * .6); x.lineTo(a + w, base + 20); x.lineTo(a, base + 20); x.fill(); sombra(x, 0);
+      x.fillStyle = c; x.fillRect(a + e * .8, y + 26, w, 5); x.fillRect(a, base - 30, w, 5);
       if (l) {
         x.save(); x.translate(a + w * .57, base - 50); x.rotate(-Math.PI / 2); x.textBaseline = "middle";
         let t = 40, s = l.titulo; do { t -= 2; x.font = `${t}px ${T}`; } while (t > 20 && x.measureText(s).width > h - 100);
@@ -121,19 +139,19 @@ window.Instagram = (() => {
     // En historias, Instagram tapa los extremos: el contenido va más adentro.
     const y0 = historia ? 260 : 90;
     let pie = H - (historia ? 300 : 130);
-    await Promise.all(['60px "Alfa Slab One"', "60px Sanchez", "italic 60px Sanchez", '40px "Alegreya Sans"', '700 40px "Alegreya Sans"'].map(f => document.fonts.load(f))).catch(() => {});
+    await Promise.all(["60px Gloock", '500 40px "Instrument Sans"', '700 40px "Instrument Sans"'].map(f => document.fonts.load(f))).catch(() => {});
     const src = tipo === "lugar" ? o.foto : o.portada, img = await cargar(U.imagen(src) ? src : "");
     const fondo = c => { x.fillStyle = c; x.fillRect(0, 0, W, H); };
     let firma = K.noche, linea = K.rojo;
 
     if (tipo === "perfil") {
-      paisaje(x, 0, 0, W, H); ciudad(x, H, W, 460); return;
+      const p = await cargar("img/perfil.png"); if (p) x.drawImage(p, 0, 0, W, H); else { paisaje(x, 0, 0, W, H); ciudad(x, H, W, 460); } return;
     }
     if (tipo === "destacada") {
       // Instagram recorta un círculo al centro: solo un dibujo grande.
       const [f, c] = U.TAPAS[o.color], l = 400;
-      fondo(f); icono(x, o.icono, (W - l) / 2, H / 2 - l * .56, l, c);
-      trazo(x, W / 2 - 190, H / 2 + 220, 380, 16, o.color === 2 || o.color === 4 ? K.rojo : o.color ? K.vivo : K.sol); return;
+      fondo(f); recorte(x, disco(W / 2, H / 2, 452), "#fff4e8"); recorte(x, disco(W / 2, H / 2, 412, 19), f); icono(x, o.icono, (W - l) / 2, H / 2 - l * .56, l, c);
+      trazo(x, W / 2 - 190, H / 2 + 220, 380, 16, o.color === 2 || o.color === 4 ? K.rojo : o.color ? K.vivo : K.sol); papel(x, W, H); return;
     }
     if (tipo === "anuncio") {
       const [f, c] = U.TAPAS[o.color], lomos = historia ? 560 : 330;
@@ -148,14 +166,15 @@ window.Instagram = (() => {
       const y = subrayar(x, m, linea) + 40, h = (pie - 90 - y) / 2, w = W / 2;
       [["libro", "Un libro", 3], ["libreria", "Una librería", 1], ["cafe", "Un café", 2], ["autor", "Una nueva voz", 0]].forEach(([i, t, n], k) => {
         const [f, c] = U.TAPAS[n], a = k % 2 * w, b = y + (k >> 1) * h, l = Math.min(190, h * .46);
-        x.fillStyle = f; x.fillRect(a, b, w, h);
+        const g = 9, z = [[0, 6, 4, 0], [5, 0, 0, 7], [4, 0, 6, 2], [0, 5, 3, 6]][k];
+        recorte(x, [[a + g, b + g + z[0]], [a + w - g, b + g + z[1]], [a + w - g - z[2], b + h - g], [a + g + z[3], b + h - g - z[1]]], f);
         icono(x, i, a + (k % 2 ? 60 : m), b + h * .16, l, c);
         escribir(x, t, { px: a + (k % 2 ? 60 : m), py: b + h * .7, ancho: w - m - 50, alto: 64, max: 54, fuente: TT, color: c });
       });
       escribir(x, "Compártelo en el enlace del perfil", { px: m, py: pie - 62, ancho: W - 2 * m, alto: 60, max: 46, fuente: S, estilo: "700", color: K.noche });
     } else if (tipo === "pregunta") {
       const lomos = historia ? 620 : 430; pie = H - lomos - 130;
-      paisaje(x, 0, 0, W, H); ciudad(x, H, W, lomos); firma = K.papel; linea = K.vivo;
+      fondo("#f48a7c"); paisaje(x, 0, H * .17, W, H * .83); ciudad(x, H, W, lomos);
       escribir(x, o.titulo, { px: m, py: y0 + 20, ancho: W - 2 * m, alto: H * .34, max: 116, fuente: TT, color: K.noche });
       const y = subrayar(x, m, K.rojo);
       escribir(x, "Responde en el enlace del perfil", { px: m, py: y + 14, ancho: W - 2 * m, alto: 60, max: 46, fuente: S, estilo: "700", color: K.noche });
@@ -197,9 +216,11 @@ window.Instagram = (() => {
       escribir(x, o.descripcion, { px: m, py: y + 14, ancho: W - 2 * m, alto: Math.max(50, pie - y - 40), max: 42, min: 32, fuente: S, color: K.noche });
     }
     const marca = CONFIG.nombre.trim(), ult = marca.split(/\s+/).pop();
-    x.fillStyle = firma; x.font = `34px ${TT}`; x.textBaseline = "top"; x.fillText(marca, m, pie + 40);
+    const ico = await cargar("img/icono.png"), mx = ico ? m + 92 : m;
+    if (ico) x.drawImage(ico, m - 4, pie + 18, 82, 82);
+    x.fillStyle = firma; x.font = `40px ${TT}`; x.textBaseline = "top"; x.fillText(marca, mx, pie + 34);
     const total = x.measureText(marca).width, w = x.measureText(ult).width;
-    trazo(x, m + total - w, pie + 86, w, 4, linea);
+    trazo(x, mx + total - w, pie + 88, w, 4, linea); papel(x, W, H);
   }
 
   const etiqueta = s => "#" + String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join("");
@@ -246,6 +267,7 @@ window.Instagram = (() => {
       if (n !== turno) return;
       cv.width = tmp.width; cv.height = tmp.height; cv.getContext("2d").drawImage(tmp, 0, 0);
       q("texto").value = leyenda(q("tipo").value, o);
+      if (![...document.fonts].some(l => /Gloock/.test(l.family) && l.status === "loaded")) estado.textContent = "No cargó la letra de la marca. Revisa tu conexión y recarga la página antes de descargar.";
     };
     const copiarLibre = () => {
       const o = q("tipo").value === "anuncio" && lista()[q("item").value]; if (!o) return;
