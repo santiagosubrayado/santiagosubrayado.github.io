@@ -1,6 +1,27 @@
 window.NOTICIAS = {
- "actualizado": "2026-12-27T16:58:55.714227+00:00",
+ "actualizado": "2026-12-28T02:11:11.751565+00:00",
  "items": [
+  {
+   "titulo": "\"No queremos la guerra, pero no la tememos\": Díaz-Canel responde a la posible operación militar de EE.UU. en Cuba",
+   "enlace": "https://www.bbc.com/mundo/articles/cwvggp9e5gq0o?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T22:47:14+00:00"
+  },
+  {
+   "titulo": "“Me van a agradecer en cinco años”: la respuesta de Lincolao a los críticos de su gestión y el acuerdo con OpenAI",
+   "enlace": "https://www.theclinic.cl/2026/12/27/me-van-a-agradecer-en-cinco-anos-la-respuesta-de-lincolao-a-los-criticos-de-su-gestion-y-el-acuerdo-con-openai/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T17:21:11+00:00"
+  },
+  {
+   "titulo": "\"Desaté una oleada de furia en internet por el simple hecho de admitir que disfruto aplaudiendo cuando aterriza el avión\"",
+   "enlace": "https://www.bbc.com/mundo/articles/cw8dv1yqq029o?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-27T17:17:13+00:00"
+  },
   {
    "titulo": "El mea culpa de Chomali por comunicaciones del Gobierno ante contaminación del río Mapocho: “Puede que el día uno no hayan sido las mejores”",
    "enlace": "https://www.theclinic.cl/2026/12/27/el-mea-culpa-de-chomali-por-comunicaciones-del-gobierno-ante-contaminacion-del-rio-mapocho-puede-que-el-dia-uno-no-hayan-sido-las-mejores/",
@@ -21,27 +42,6 @@ window.NOTICIAS = {
    "fuente": "The Clinic",
    "seccion": "Actualidad",
    "fecha": "2026-12-27T15:14:24+00:00"
-  },
-  {
-   "titulo": "Ola de calor asociada al Niño deja 13 muertos en dos regiones en Bolivia mientras que en La Paz las lluvias causan la muerte de 9 personas",
-   "enlace": "https://www.bbc.com/mundo/articles/cq3dd58lex2go?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-27T14:12:31+00:00"
-  },
-  {
-   "titulo": "“Haría el llamado a trabajar en conjunto”: Ministro Mas por propuestas enviadas por Boric ante emergencia del Mapocho",
-   "enlace": "https://www.theclinic.cl/2026/12/27/haria-el-llamado-a-trabajar-en-conjunto-ministro-mas-por-propuestas-enviadas-por-boric-ante-emergencia-del-mapocho/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-27T13:49:40+00:00"
-  },
-  {
-   "titulo": "\"Mi padre me robó mi buen nombre y me dejó sólo la fama vacía de ser su hijo\": la verdadera historia de Christopher Robin, el niño que inspiró los libros de Winnie the Pooh",
-   "enlace": "https://www.bbc.com/mundo/articles/cm4gn21kpyd9o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-27T13:01:29+00:00"
   },
   {
    "titulo": "La fragilidad del progreso",
