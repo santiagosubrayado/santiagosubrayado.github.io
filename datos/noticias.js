@@ -1,19 +1,54 @@
 window.NOTICIAS = {
- "actualizado": "2026-12-28T20:50:53.233718+00:00",
+ "actualizado": "2026-12-29T04:14:10.376996+00:00",
  "items": [
   {
-   "titulo": "Vehículos terrestres de baja reflectividad radárica: qué tan cerca estamos de un tanque furtivo",
-   "enlace": "https://www.theclinic.cl/2026/12/28/vehiculos-furtivos-terrestres/",
-   "fuente": "The Clinic",
+   "titulo": "\"Trump está haciendo lo que ningún presidente hizo\": el exilio cubano en Miami celebra el ataque de EE.UU. a Cuba pese a las dudas sobre lo que viene",
+   "enlace": "https://www.bbc.com/mundo/articles/cmj667eg620wo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
    "seccion": "Actualidad",
-   "fecha": "2026-12-28T20:44:39+00:00"
+   "fecha": "2026-12-29T01:47:01+00:00"
   },
   {
-   "titulo": "La trastienda de las gestiones de Boric para colaborar con Kast en la crisis del Mapocho y la sorpresa que generó la primera reacción de La Moneda",
-   "enlace": "https://www.theclinic.cl/2026/12/28/la-trastienda-de-las-gestiones-de-boric-para-colaborar-con-kast-en-la-crisis-del-mapocho-y-la-sorpresa-que-genero-la-primera-reaccion-de-la-moneda/",
+   "titulo": "“Entendemos la emergencia ambiental (…) pero no toleramos el vandalismo”: Santiago se querella por destrozos a módulo de seguridad y rayados a la Fuente Alemana",
+   "enlace": "https://www.theclinic.cl/2026/12/28/entendemos-la-emergencia-ambiental-pero-no-toleramos-el-vandalismo-santiago-se-querella-por-destrozos-a-modulo-de-seguridad-y-rayados-a-la-fuente-alemana/",
    "fuente": "The Clinic",
    "seccion": "Actualidad",
-   "fecha": "2026-12-28T20:36:35+00:00"
+   "fecha": "2026-12-29T01:32:07+00:00"
+  },
+  {
+   "titulo": "Protestas en Cerrillos reavivan el debate por los data centers: qué cambió en la regulación y qué pasa con los nuevos proyectos",
+   "enlace": "https://www.theclinic.cl/2026/12/28/protestas-en-cerrillos-reavivan-el-debate-por-los-data-centers-que-cambio-en-la-regulacion-y-que-pasa-con-los-nuevos-proyectos/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T01:00:00+00:00"
+  },
+  {
+   "titulo": "Caso SQM, investigación contra Iván Poduje y la “Cuota Flores”: Los desafíos que enfrentará Mario Carrera, el nuevo fiscal regional de Valparaíso",
+   "enlace": "https://www.theclinic.cl/2026/12/28/caso-sqm-investigacion-contra-ivan-poduje-y-la-cuota-flores-los-desafios-que-enfrentara-mario-carrera-el-nuevo-fiscal-regional-de-valparaiso/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T00:11:38+00:00"
+  },
+  {
+   "titulo": "Anglo American asegura que continúan filtraciones en el Mapocho; Suprema removió a 18 jueces por viajar durante licencias médicas, y Ejecutivo no recurrirá al TC por prohibición de casas de apuestas ilegales",
+   "enlace": "https://www.ciperchile.cl/2026/12/28/radar-28-12-26/?utm_source=rss&utm_medium=rss&utm_campaign=radar-28-12-26",
+   "fuente": "CIPER",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-28T23:01:30+00:00"
+  },
+  {
+   "titulo": "Qué dicen los expertos sobre la supuesta amenaza de los drones de Cuba a EE.UU. (y cuál es la capacidad militar de la isla)",
+   "enlace": "https://www.bbc.com/mundo/articles/c65yyv12n15no?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-28T22:58:02+00:00"
+  },
+  {
+   "titulo": "Cirque du Soleil: así se levantó la Gran Carpa que recibirá el regreso del show Alegría a Chile",
+   "enlace": "https://www.latercera.com/culto/noticia/cirque-du-soleil-asi-se-levanto-la-gran-carpa-que-recibira-el-regreso-del-show-alegria-a-chile/",
+   "fuente": "Culto, La Tercera",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-12-28T20:59:53+00:00"
   },
   {
    "titulo": "Por qué EE.UU atacó a Cuba y otras preguntas sobre la operación militar contra la isla",
@@ -23,13 +58,6 @@ window.NOTICIAS = {
    "fecha": "2026-12-28T20:34:59+00:00"
   },
   {
-   "titulo": "BancoEstado impulsa el acceso a la casa propia con nuevas alternativas de financiamiento",
-   "enlace": "https://www.theclinic.cl/2026/12/28/credito-hipotecario-bancoestado-financiamiento-vivienda/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-28T20:29:50+00:00"
-  },
-  {
    "titulo": "María Esther Zamora y Juan Pablo Izquierdo son distinguidos por SCD con el premio Figura Fundamental de la Música Chilena",
    "enlace": "https://www.latercera.com/culto/noticia/maria-esther-zamora-y-juan-pablo-izquierdo-son-distinguidos-por-scd-con-el-premio-figura-fundamental-de-la-musica-chilena/",
    "fuente": "Culto, La Tercera",
@@ -37,32 +65,11 @@ window.NOTICIAS = {
    "fecha": "2026-12-28T20:23:54+00:00"
   },
   {
-   "titulo": "\"Llegaron los Estados Unidos (...) Yo me sentía como en una película\": los testimonios de los cubanos que presenciaron el ataque estadounidense en La Habana",
-   "enlace": "https://www.bbc.com/mundo/articles/c84ggpw9z1epo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-28T20:20:43+00:00"
-  },
-  {
    "titulo": "Año Nuevo 2027: ocho fiestas y eventos para festejar",
    "enlace": "https://www.latercera.com/culto/noticia/ano-nuevo-2027-ocho-fiestas-y-eventos-para-festejar/",
    "fuente": "Culto, La Tercera",
    "seccion": "Libros y cultura",
    "fecha": "2026-12-28T18:58:34+00:00"
-  },
-  {
-   "titulo": "Por qué es tan significativo el ataque de EE.UU. a Cuba más allá de los objetivos militares",
-   "enlace": "https://www.bbc.com/mundo/articles/c8r446ynxgnxo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-28T18:14:21+00:00"
-  },
-  {
-   "titulo": "Lo bueno y lo malo de la serie de Harry Potter de HBO: entre la fidelidad al libro y un programa “agotadoramente vacío”",
-   "enlace": "https://www.latercera.com/culto/noticia/lo-bueno-y-lo-malo-de-la-serie-de-harry-potter-de-hbo-entre-la-fidelidad-al-libro-y-un-programa-agotadoramente-vacio/",
-   "fuente": "Culto, La Tercera",
-   "seccion": "Libros y cultura",
-   "fecha": "2026-12-28T16:11:32+00:00"
   },
   {
    "titulo": "El Banco Central y el IPC sin apellidos",
@@ -86,13 +93,6 @@ window.NOTICIAS = {
    "fecha": "2026-12-27T11:04:30+00:00"
   },
   {
-   "titulo": "Números reciclados, identidades expuestas",
-   "enlace": "https://www.ciperchile.cl/2026/12/26/numero-reciclados-identidades-expuestas/?utm_source=rss&utm_medium=rss&utm_campaign=numero-reciclados-identidades-expuestas",
-   "fuente": "CIPER",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-27T01:42:06+00:00"
-  },
-  {
    "titulo": "Adiós al ‘Trampantojo’ de Max",
    "enlace": "https://elpais.com/babelia/2026-12-26/adios-al-trampantojo-de-max.html",
    "fuente": "Babelia, El País",
@@ -105,6 +105,41 @@ window.NOTICIAS = {
    "fuente": "Babelia, El País",
    "seccion": "Libros y cultura",
    "fecha": "2026-12-26T04:30:00+00:00"
+  },
+  {
+   "titulo": "Pilar Quintana: “Soy una escritora de la experiencia”",
+   "enlace": "https://palabrapublica.uchile.cl/pilar-quintana-soy-una-escritora-de-la-experiencia/",
+   "fuente": "Palabra Pública",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-12-23T20:06:34+00:00"
+  },
+  {
+   "titulo": "La vitrina web • diciembre",
+   "enlace": "https://palabrapublica.uchile.cl/la-vitrina-web-diciembre-5/",
+   "fuente": "Palabra Pública",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-12-23T14:15:49+00:00"
+  },
+  {
+   "titulo": "La muerte no existe: Raúl Perrone (1952-2026)",
+   "enlace": "https://palabrapublica.uchile.cl/la-muerte-no-existe-raul-perrone-1952-2026/",
+   "fuente": "Palabra Pública",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-12-23T12:43:41+00:00"
+  },
+  {
+   "titulo": "Comprensión lectora en Chile: estudio proyecta un aumento en el PIB per cápita si mejoran las habilidades lectoras",
+   "enlace": "https://www.fundacionlafuente.cl/noticias/comprension-lectora-chile-estudio-impacto-economico/",
+   "fuente": "Fundación La Fuente",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-11-18T20:27:51+00:00"
+  },
+  {
+   "titulo": "«Esto no es un cuento 3»: Nuevo estudio revela que seis de cada diez estudiantes leen por gusto",
+   "enlace": "https://www.fundacionlafuente.cl/noticias/nuevo-estudio-revela-que-seis-de-cada-diez-estudiantes-leen-por-gusto/",
+   "fuente": "Fundación La Fuente",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-10-21T13:49:07+00:00"
   }
  ]
 };
