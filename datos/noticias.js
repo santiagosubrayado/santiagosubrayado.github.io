@@ -1,12 +1,61 @@
 window.NOTICIAS = {
- "actualizado": "2026-12-29T18:04:31.855039+00:00",
+ "actualizado": "2026-12-30T02:43:39.589495+00:00",
  "items": [
   {
-   "titulo": "De decir que cortaría relaciones diplomáticas a designar un embajador: el historial de Kast en su relación con Cuba antes del ataque de EEUU",
-   "enlace": "https://www.theclinic.cl/2026/12/29/de-decir-que-cortaria-relaciones-diplomaticas-a-designar-un-embajador-el-historial-de-kast-en-su-relacion-con-cuba-antes-del-ataque-de-eeuu/",
+   "titulo": "Gremios forestales lamentan el cierre de más de un centener de aserraderos y contracción de 20% del PIB sectorial en los últimos cuatro años",
+   "enlace": "https://www.theclinic.cl/2026/12/29/gremios-forestales-lamentan-el-cierre-de-mas-de-un-centener-de-aserraderos-y-contraccion-de-20-del-pib-sectorial-en-los-ultimos-cuatro-anos/",
    "fuente": "The Clinic",
    "seccion": "Actualidad",
-   "fecha": "2026-12-29T18:00:00+00:00"
+   "fecha": "2026-12-30T02:00:00+00:00"
+  },
+  {
+   "titulo": "“No debieran haber circunstancias anormales”: Pavez no prevé nuevos episodio de contaminación en el Mapocho ante aumento del caudal por deshielos",
+   "enlace": "https://www.theclinic.cl/2026/12/29/no-debieran-haber-circunstancias-anormales-pavez-no-preve-nuevos-episodio-de-contaminacion-en-el-mapocho-ante-aumento-del-caudal-por-deshielos/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-30T01:56:07+00:00"
+  },
+  {
+   "titulo": "Gremios de camioneros envían carta a Kast acusando “falta de voluntad” para cumplir acuerdos que pusieron fin al paro en noviembre",
+   "enlace": "https://www.theclinic.cl/2026/12/29/gremios-de-camioneros-envian-carta-a-kast-acusando-falta-de-voluntad-para-cumplir-acuerdos-que-pusieron-fin-al-paro-en-noviembre/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-30T00:25:48+00:00"
+  },
+  {
+   "titulo": "Tribunal culpa a fiscalía por sobreseimiento temporal de investigación por drogas; derrames en Los Bronces contendrían ácido sulfúrico, y gobierno de Kast ejecutó 2.593 expulsiones de migrantes",
+   "enlace": "https://www.ciperchile.cl/2026/12/29/radar-29-12-26/?utm_source=rss&utm_medium=rss&utm_campaign=radar-29-12-26",
+   "fuente": "CIPER",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T23:00:36+00:00"
+  },
+  {
+   "titulo": "Ley de 40 horas: lo que el capital no está dispuesto a ceder",
+   "enlace": "https://www.ciperchile.cl/2026/12/29/40-horas-lo-que-el-capital-no-esta-dispuesto-a-ceder/?utm_source=rss&utm_medium=rss&utm_campaign=40-horas-lo-que-el-capital-no-esta-dispuesto-a-ceder",
+   "fuente": "CIPER",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T22:56:26+00:00"
+  },
+  {
+   "titulo": "Periodistas de CIPER, Mauricio Weibel y Benjamín Miranda, reciben reconocimientos por su labor investigativa",
+   "enlace": "https://www.ciperchile.cl/2026/12/29/periodistas-de-ciper-mauricio-weibel-y-benjamin-miranda-reciben-reconocimientos-por-su-labor-investigativa/?utm_source=rss&utm_medium=rss&utm_campaign=periodistas-de-ciper-mauricio-weibel-y-benjamin-miranda-reciben-reconocimientos-por-su-labor-investigativa",
+   "fuente": "CIPER",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T22:48:32+00:00"
+  },
+  {
+   "titulo": "Por qué los expertos concluyen que el ataque de EE.UU. a Cuba es ilegal bajo el derecho internacional",
+   "enlace": "https://www.bbc.com/mundo/articles/cmkgg1y2vxgeo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T21:48:51+00:00"
+  },
+  {
+   "titulo": "El niño de 11 años elegido como líder budista de Mongolia que provoca la ira de China",
+   "enlace": "https://www.bbc.com/mundo/articles/ckzddnqy22yeo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-29T21:44:30+00:00"
   },
   {
    "titulo": "De Emilio Estefan y George Harris a Silvio Rodríguez: los artistas se dividen ante el ataque de EE.UU. a Cuba",
@@ -14,13 +63,6 @@ window.NOTICIAS = {
    "fuente": "Culto, La Tercera",
    "seccion": "Libros y cultura",
    "fecha": "2026-12-29T17:55:00+00:00"
-  },
-  {
-   "titulo": "Informe de la PDI descartó presencia de droga en el decomiso que originó el caso de la histórica incautación de “narcomaderas”",
-   "enlace": "https://www.ciperchile.cl/2026/12/29/informe-de-la-pdi-descarto-presencia-de-droga-en-el-decomiso-que-origino-el-caso-de-la-historica-incautacion-de-narcomaderas/?utm_source=rss&utm_medium=rss&utm_campaign=informe-de-la-pdi-descarto-presencia-de-droga-en-el-decomiso-que-origino-el-caso-de-la-historica-incautacion-de-narcomaderas",
-   "fuente": "CIPER",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-29T17:47:15+00:00"
   },
   {
    "titulo": "3 de los momentos más tensos de la turbulenta relación entre Cuba y EE.UU.",
@@ -37,46 +79,11 @@ window.NOTICIAS = {
    "fecha": "2026-12-29T17:34:45+00:00"
   },
   {
-   "titulo": "En medio de recortes presupuestarios: gobierno eleva en 15% el gasto en la Oficina Nacional de Asuntos Religiosos para 2027",
-   "enlace": "https://www.ciperchile.cl/2026/12/29/en-medio-de-recortes-presupuestarios-gobierno-eleva-en-15-el-gasto-en-la-oficina-nacional-de-asuntos-religiosos-para-2027/?utm_source=rss&utm_medium=rss&utm_campaign=en-medio-de-recortes-presupuestarios-gobierno-eleva-en-15-el-gasto-en-la-oficina-nacional-de-asuntos-religiosos-para-2027",
-   "fuente": "CIPER",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-29T17:30:28+00:00"
-  },
-  {
-   "titulo": "Profesor fue sorprendido sacándole fotos a una mujer en el Metro: Usach suspende a académico e inicia sumario",
-   "enlace": "https://www.theclinic.cl/2026/12/29/profesor-fue-sorprendido-sacandole-fotos-a-una-mujer-en-el-metro-usach-suspende-a-academico-e-inicia-sumario/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-29T16:51:21+00:00"
-  },
-  {
-   "titulo": "Kast cerrará 2026 sin indultos pese a latente presión de la derecha: los factores que frenaron su compromiso de campaña",
-   "enlace": "https://www.theclinic.cl/2026/12/29/kast-cerrara-2026-sin-indultos-pese-a-latente-presion-de-la-derecha-los-factores-que-frenaron-su-compromiso-de-campana/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-29T16:50:30+00:00"
-  },
-  {
-   "titulo": "Las imágenes satelitales que muestran el antes y el después del ataque de EE.UU. contra Cuba",
-   "enlace": "https://www.bbc.com/mundo/articles/cmd99274dw1go?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-29T16:46:53+00:00"
-  },
-  {
    "titulo": "Tarantino y Fincher dividen opiniones con Las Nuevas Desventuras de Cliff Booth, el filme con Brad Pitt",
    "enlace": "https://www.latercera.com/culto/noticia/tarantino-y-fincher-dividen-opiniones-con-las-nuevas-desventuras-de-cliff-booth-el-filme-con-brad-pitt/",
    "fuente": "Culto, La Tercera",
    "seccion": "Libros y cultura",
    "fecha": "2026-12-29T16:29:00+00:00"
-  },
-  {
-   "titulo": "Por qué a Trump le será difícil replicar en Cuba el modelo de Venezuela",
-   "enlace": "https://www.bbc.com/mundo/articles/cq0llz3k80rzo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-29T13:11:33+00:00"
   },
   {
    "titulo": "La violencia lenta del Mapocho",
@@ -98,13 +105,6 @@ window.NOTICIAS = {
    "fuente": "Babelia, El País",
    "seccion": "Libros y cultura",
    "fecha": "2026-12-29T04:30:01+00:00"
-  },
-  {
-   "titulo": "Anglo American asegura que continúan filtraciones en el Mapocho; Suprema removió a 18 jueces por viajar durante licencias médicas, y Ejecutivo no recurrirá al TC por prohibición de casas de apuestas ilegales",
-   "enlace": "https://www.ciperchile.cl/2026/12/28/radar-28-12-26/?utm_source=rss&utm_medium=rss&utm_campaign=radar-28-12-26",
-   "fuente": "CIPER",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-28T23:01:30+00:00"
   },
   {
    "titulo": "‘Munda’, Juan Cárdenas se descodifica y recodifica en una fabulosa novela",
