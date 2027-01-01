@@ -1,33 +1,54 @@
 window.NOTICIAS = {
- "actualizado": "2026-12-31T17:55:58.515909+00:00",
+ "actualizado": "2027-01-01T02:45:53.913128+00:00",
  "items": [
+  {
+   "titulo": "BBC Mundo en Cuba: \"Cómo encontré mi país luego del ataque de EE.UU.\"",
+   "enlace": "https://www.bbc.com/mundo/watch/crz66dz1d4g9o?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-31T23:32:27+00:00"
+  },
+  {
+   "titulo": "Nueva renuncia en el Gobierno: Delegado provincial de Chacabuco, Cristóbal Saavedra, deja el cargo",
+   "enlace": "https://www.theclinic.cl/2026/12/31/nueva-renuncia-en-el-gobierno-delegado-provincial-de-chacabuco-cristobal-saavedra-deja-el-cargo/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-31T21:35:27+00:00"
+  },
+  {
+   "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
+   "enlace": "https://www.bbc.com/mundo/articles/c6wyyql0yl4ro?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-31T21:27:31+00:00"
+  },
+  {
+   "titulo": "Carabineros abrirá 500 cupos nuevos para postulantes con títulos técnicos a partir de este 2027",
+   "enlace": "https://www.theclinic.cl/2026/12/31/carabineros-abrira-500-cupos-nuevos-para-postulantes-con-titulos-tecnicos-a-partir-de-este-2027/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-31T21:00:00+00:00"
+  },
+  {
+   "titulo": "Desde Bachelet y Boric hasta Vodanovic y Orrego: los liderazgos que busca potenciar la izquierda de cara a 2027",
+   "enlace": "https://www.theclinic.cl/2026/12/31/desde-bachelet-y-boric-hasta-vodanovic-y-orrego-los-liderazgos-que-busca-potenciar-la-izquierda-de-cara-a-2027/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-31T20:30:00+00:00"
+  },
+  {
+   "titulo": "Qué es el agua gris y cómo un pueblo la está usando para evitar los peores efectos de la sequía",
+   "enlace": "https://www.bbc.com/mundo/articles/cm3wgzxj38wdo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2026-12-31T17:59:52+00:00"
+  },
   {
    "titulo": "2026: un año de emergencia económica",
    "enlace": "https://www.ciperchile.cl/2026/12/31/2026-un-ano-de-emergencia-economica/?utm_source=rss&utm_medium=rss&utm_campaign=2026-un-ano-de-emergencia-economica",
    "fuente": "CIPER",
    "seccion": "Actualidad",
    "fecha": "2026-12-31T17:50:14+00:00"
-  },
-  {
-   "titulo": "Hipótesis apunta a falla en las motobombas del edificio: Qué se sabe de la emanación de monóxido de carbono que dejó un trabajador muerto en Ñuñoa",
-   "enlace": "https://www.theclinic.cl/2026/12/31/hipotesis-apunta-a-falla-en-las-motobombas-del-edificio-que-se-sabe-de-la-emanacion-de-monoxido-de-carbono-que-dejo-un-trabajador-muerto-en-nunoa/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T17:45:00+00:00"
-  },
-  {
-   "titulo": "Canal 13 no renueva contrato a Juan Cristobal Guarello y periodista dejará la estación televisiva tras 16 años",
-   "enlace": "https://www.theclinic.cl/2026/12/31/canal-13-no-renueva-contrato-a-juan-cristobal-guarello-y-periodista-dejara-la-estacion-televisiva-tras-16-anos/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T17:30:12+00:00"
-  },
-  {
-   "titulo": "Caso Fundaciones: condenan a cuatro personas por fraude de $1.200 millones al GORE de Los Lagos",
-   "enlace": "https://www.theclinic.cl/2026/12/31/caso-fundaciones-condenan-a-cuatro-personas-por-fraude-de-1-200-millones-al-gore-de-los-lagos/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T16:45:00+00:00"
   },
   {
    "titulo": "Fondo CNTV ratifica medida contra serie sobre la pianista María Paz Santibáñez y premia a otra postulante: Anexo 50",
@@ -37,13 +58,6 @@ window.NOTICIAS = {
    "fecha": "2026-12-31T16:29:00+00:00"
   },
   {
-   "titulo": "La historia de 1.500 millones de personas: cómo es el museo más grande del mundo que inaugura India",
-   "enlace": "https://www.bbc.com/mundo/articles/c6d914vv78dyo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T16:18:13+00:00"
-  },
-  {
    "titulo": "Derrame de Los Bronces: el Presidente pasmado",
    "enlace": "https://www.ciperchile.cl/2026/12/31/derrame-de-los-bronces-el-presidente-pasmado/?utm_source=rss&utm_medium=rss&utm_campaign=derrame-de-los-bronces-el-presidente-pasmado",
    "fuente": "CIPER",
@@ -51,25 +65,11 @@ window.NOTICIAS = {
    "fecha": "2026-12-31T15:09:22+00:00"
   },
   {
-   "titulo": "De un increíble eclipse solar a un robot atleta que se desploma: 15 de las imágenes más impactantes de 2026",
-   "enlace": "https://www.bbc.com/mundo/articles/cm700zjyz64wo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T14:38:28+00:00"
-  },
-  {
    "titulo": "Desvinculan a equipo técnico de la Seremi de Seguridad Metropolitana especializado en prevención del delito",
    "enlace": "https://www.ciperchile.cl/2026/12/31/desvinculan-a-equipo-tecnico-de-la-seremi-de-seguridad-metropolitana-especializado-en-prevencion-del-delito/?utm_source=rss&utm_medium=rss&utm_campaign=desvinculan-a-equipo-tecnico-de-la-seremi-de-seguridad-metropolitana-especializado-en-prevencion-del-delito",
    "fuente": "CIPER",
    "seccion": "Actualidad",
    "fecha": "2026-12-31T14:30:13+00:00"
-  },
-  {
-   "titulo": "Escucha BBC Mundo | Los consejos de una neurocientífica para \"deshabituar\" el cerebro y evitar situaciones dañinas",
-   "enlace": "https://www.bbc.com/mundo/watch/cr5yyjyd31w3o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T12:50:46+00:00"
   },
   {
    "titulo": "Cinco canciones memorables de Año Nuevo (y que no son Un Año Más)",
