@@ -1,47 +1,82 @@
 window.NOTICIAS = {
- "actualizado": "2027-01-01T02:45:53.913128+00:00",
+ "actualizado": "2027-01-01T18:15:29.584407+00:00",
  "items": [
   {
-   "titulo": "BBC Mundo en Cuba: \"Cómo encontré mi país luego del ataque de EE.UU.\"",
-   "enlace": "https://www.bbc.com/mundo/watch/crz66dz1d4g9o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T23:32:27+00:00"
-  },
-  {
-   "titulo": "Nueva renuncia en el Gobierno: Delegado provincial de Chacabuco, Cristóbal Saavedra, deja el cargo",
-   "enlace": "https://www.theclinic.cl/2026/12/31/nueva-renuncia-en-el-gobierno-delegado-provincial-de-chacabuco-cristobal-saavedra-deja-el-cargo/",
+   "titulo": "“El sueño es que vamos a recuperar el Mapocho”: Ministro Mas asegura que no ‘bajarán la guardia’ ante contaminación del río",
+   "enlace": "https://www.theclinic.cl/2027/01/01/el-sueno-es-que-vamos-a-recuperar-el-mapocho-ministro-mas-asegura-que-no-bajaran-la-guardia-ante-contaminacion-del-rio/",
    "fuente": "The Clinic",
    "seccion": "Actualidad",
-   "fecha": "2026-12-31T21:35:27+00:00"
+   "fecha": "2027-01-01T17:42:33+00:00"
   },
   {
-   "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
-   "enlace": "https://www.bbc.com/mundo/articles/c6wyyql0yl4ro?at_medium=RSS&at_campaign=rss",
+   "titulo": "7 momentos clave de la turbulenta relación entre EE.UU. y Cuba",
+   "enlace": "https://www.bbc.com/mundo/watch/crz663184w99o?at_medium=RSS&at_campaign=rss",
    "fuente": "BBC Mundo",
    "seccion": "Actualidad",
-   "fecha": "2026-12-31T21:27:31+00:00"
+   "fecha": "2027-01-01T16:20:48+00:00"
   },
   {
-   "titulo": "Carabineros abrirá 500 cupos nuevos para postulantes con títulos técnicos a partir de este 2027",
-   "enlace": "https://www.theclinic.cl/2026/12/31/carabineros-abrira-500-cupos-nuevos-para-postulantes-con-titulos-tecnicos-a-partir-de-este-2027/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T21:00:00+00:00"
-  },
-  {
-   "titulo": "Desde Bachelet y Boric hasta Vodanovic y Orrego: los liderazgos que busca potenciar la izquierda de cara a 2027",
-   "enlace": "https://www.theclinic.cl/2026/12/31/desde-bachelet-y-boric-hasta-vodanovic-y-orrego-los-liderazgos-que-busca-potenciar-la-izquierda-de-cara-a-2027/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2026-12-31T20:30:00+00:00"
-  },
-  {
-   "titulo": "Qué es el agua gris y cómo un pueblo la está usando para evitar los peores efectos de la sequía",
-   "enlace": "https://www.bbc.com/mundo/articles/cm3wgzxj38wdo?at_medium=RSS&at_campaign=rss",
+   "titulo": "\"Una escena oscura y violenta\": el cuadro de 1927 que presagió la caída de Alemania y el surgimiento del nazismo",
+   "enlace": "https://www.bbc.com/mundo/articles/c8e2dz1w30wo?at_medium=RSS&at_campaign=rss",
    "fuente": "BBC Mundo",
    "seccion": "Actualidad",
-   "fecha": "2026-12-31T17:59:52+00:00"
+   "fecha": "2027-01-01T15:29:01+00:00"
+  },
+  {
+   "titulo": "Fiscalía confirma detención de futbolista Damián Pizarro tras protagonizar accidente de tránsito: familia afectada lo acusa de fugarse",
+   "enlace": "https://www.theclinic.cl/2027/01/01/familia-acusa-a-futbolista-damian-pizarro-de-darse-a-la-fuga-tras-violento-choque/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T15:28:20+00:00"
+  },
+  {
+   "titulo": "Un juicio, un dinosaurio gigante y Mon Laferte en versión circense: Ocho obras imperdibles de Santiago a Mil 2027",
+   "enlace": "https://www.theclinic.cl/2027/01/01/un-juicio-un-dinosaurio-gigante-y-mon-laferte-en-version-circense-ocho-obras-imperdibles-de-santiago-a-mil-2027/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T15:00:00+00:00"
+  },
+  {
+   "titulo": "Por qué los científicos están cambiando nuestra forma de medir el tiempo (y qué implicaciones tiene para la vida cotidiana)",
+   "enlace": "https://www.bbc.com/mundo/articles/cv8e05nj2e57o?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T14:16:33+00:00"
+  },
+  {
+   "titulo": "Lana del Rey anuncia el lanzamiento de dos nuevos discos en 2027",
+   "enlace": "https://www.latercera.com/culto/noticia/lana-del-rey-anuncia-el-lanzamiento-de-dos-discos-en-2027/",
+   "fuente": "Culto, La Tercera",
+   "seccion": "Libros y cultura",
+   "fecha": "2027-01-01T14:09:53+00:00"
+  },
+  {
+   "titulo": "Fallece a los 70 años Caroline Thompson, guionista de “El extraño mundo de Jack” y “El joven manos de tijera”",
+   "enlace": "https://www.latercera.com/culto/noticia/fallece-a-los-70-anos-caroline-thompson-guionista-de-el-extrano-mundo-de-jack-y-el-joven-manos-de-tijera/",
+   "fuente": "Culto, La Tercera",
+   "seccion": "Libros y cultura",
+   "fecha": "2027-01-01T12:43:23+00:00"
+  },
+  {
+   "titulo": "Weimar, a escena",
+   "enlace": "https://elpais.com/babelia/2027-01-01/weimar-a-escena.html",
+   "fuente": "Babelia, El País",
+   "seccion": "Libros y cultura",
+   "fecha": "2027-01-01T04:30:00+00:00"
+  },
+  {
+   "titulo": "Gran floración de libros europeístas",
+   "enlace": "https://elpais.com/babelia/2027-01-02/gran-floracion-de-libros-europeistas.html",
+   "fuente": "Babelia, El País",
+   "seccion": "Libros y cultura",
+   "fecha": "2027-01-01T04:30:00+00:00"
+  },
+  {
+   "titulo": "Bajo Palabra | Valeria Tentoni: “Supe que quería ser escritora siendo muy niña”",
+   "enlace": "https://palabrapublica.uchile.cl/bajo-palabra-valeria-tentoni-supe-que-queria-ser-escritora-siendo-muy-nina/",
+   "fuente": "Palabra Pública",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-12-31T20:18:44+00:00"
   },
   {
    "titulo": "2026: un año de emergencia económica",
@@ -72,11 +107,18 @@ window.NOTICIAS = {
    "fecha": "2026-12-31T14:30:13+00:00"
   },
   {
-   "titulo": "Cinco canciones memorables de Año Nuevo (y que no son Un Año Más)",
-   "enlace": "https://www.latercera.com/culto/noticia/cinco-canciones-memorables-de-ano-nuevo-y-que-no-son-un-ano-mas/",
-   "fuente": "Culto, La Tercera",
+   "titulo": "El feminismo en cuatro generaciones",
+   "enlace": "https://palabrapublica.uchile.cl/el-feminismo-en-cuatro-generaciones/",
+   "fuente": "Palabra Pública",
    "seccion": "Libros y cultura",
-   "fecha": "2026-12-31T09:00:00+00:00"
+   "fecha": "2026-12-31T12:49:50+00:00"
+  },
+  {
+   "titulo": "Lo que nos hace humanos",
+   "enlace": "https://palabrapublica.uchile.cl/lo-que-nos-hace-humanos/",
+   "fuente": "Palabra Pública",
+   "seccion": "Libros y cultura",
+   "fecha": "2026-12-31T12:49:40+00:00"
   },
   {
    "titulo": "Veronica Raimo, escritora: “Siempre he percibido cierta violencia en el hecho de tener que decir la verdad”",
@@ -86,25 +128,18 @@ window.NOTICIAS = {
    "fecha": "2026-12-31T04:30:01+00:00"
   },
   {
-   "titulo": "Mike Mandel: un extraño en el encuadre",
-   "enlace": "https://elpais.com/babelia/2026-12-31/mike-mandel-un-extrano-en-el-encuadre.html",
-   "fuente": "Babelia, El País",
+   "titulo": "Comprensión lectora en Chile: estudio proyecta un aumento en el PIB per cápita si mejoran las habilidades lectoras",
+   "enlace": "https://www.fundacionlafuente.cl/noticias/comprension-lectora-chile-estudio-impacto-economico/",
+   "fuente": "Fundación La Fuente",
    "seccion": "Libros y cultura",
-   "fecha": "2026-12-31T04:30:01+00:00"
+   "fecha": "2026-11-18T20:27:51+00:00"
   },
   {
-   "titulo": "“La Negra Ester” conmemorará 25 años tras la muerte de Andrés Pérez en Teatro Nescafé de las Artes",
-   "enlace": "https://www.latercera.com/culto/noticia/la-negra-ester-conmemorara-25-anos-tras-la-muerte-de-andres-perez-en-teatro-nescafe-de-las-artes/",
-   "fuente": "Culto, La Tercera",
+   "titulo": "«Esto no es un cuento 3»: Nuevo estudio revela que seis de cada diez estudiantes leen por gusto",
+   "enlace": "https://www.fundacionlafuente.cl/noticias/nuevo-estudio-revela-que-seis-de-cada-diez-estudiantes-leen-por-gusto/",
+   "fuente": "Fundación La Fuente",
    "seccion": "Libros y cultura",
-   "fecha": "2026-12-30T20:46:59+00:00"
-  },
-  {
-   "titulo": "Maria Guasch: “Adoro escuchar conversaciones ajenas en los restaurantes”",
-   "enlace": "https://elpais.com/babelia/2026-12-30/maria-guasch-adoro-escuchar-conversaciones-ajenas-en-los-restaurantes.html",
-   "fuente": "Babelia, El País",
-   "seccion": "Libros y cultura",
-   "fecha": "2026-12-30T04:30:01+00:00"
+   "fecha": "2026-10-21T13:49:07+00:00"
   }
  ]
 };
