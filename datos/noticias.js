@@ -1,47 +1,54 @@
 window.NOTICIAS = {
- "actualizado": "2027-01-01T18:15:29.584407+00:00",
+ "actualizado": "2027-01-02T02:42:34.317512+00:00",
  "items": [
+  {
+   "titulo": "EE.UU. e Israel lanzan nuevos ataques contra Irán con explosiones en Teherán y otras ciudades",
+   "enlace": "https://www.bbc.com/mundo/articles/cwrkk2zzvnyzo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T23:31:14+00:00"
+  },
+  {
+   "titulo": "De la Espriella redobla su ofensiva contra los grupos armados en Colombia con un operativo que deja al menos 31 muertos",
+   "enlace": "https://www.bbc.com/mundo/articles/c6z770l11yexo?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T22:19:27+00:00"
+  },
+  {
+   "titulo": "A los 40 años: Vozinha, el arquero de Colo-Colo, fue elegido Futbolista del Año 2026 por The Guardian",
+   "enlace": "https://www.theclinic.cl/2027/01/01/a-los-40-anos-vozinha-el-arquero-de-colo-colo-fue-elegido-futbolista-del-ano-2026-por-the-guardian/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T20:36:20+00:00"
+  },
+  {
+   "titulo": "Teatro a Mil 2027 en 6 obras destacadas: del universo de Shakespeare a un circo inspirado en Mon Laferte",
+   "enlace": "https://www.latercera.com/culto/noticia/teatro-a-mil-2027-en-6-obras-destacadas-del-universo-de-shakespeare-a-un-circo-inspirado-en-mon-laferte/",
+   "fuente": "Culto, La Tercera",
+   "seccion": "Libros y cultura",
+   "fecha": "2027-01-01T20:09:37+00:00"
+  },
+  {
+   "titulo": "Demandan a SKIMS por quemaduras químicas atribuidas a un sostén push-up: la marca de Kim Kardashian niega los cargos",
+   "enlace": "https://www.theclinic.cl/2027/01/01/demandan-a-skims-por-quemaduras-quimicas-atribuidas-a-un-sosten-push-up-la-marca-de-kim-kardashian-niega-los-cargos/",
+   "fuente": "The Clinic",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T19:38:00+00:00"
+  },
+  {
+   "titulo": "BBC Mundo visita la zona atacada por EE.UU. en La Habana",
+   "enlace": "https://www.bbc.com/mundo/watch/cmz99yywg2p2o?at_medium=RSS&at_campaign=rss",
+   "fuente": "BBC Mundo",
+   "seccion": "Actualidad",
+   "fecha": "2027-01-01T18:56:39+00:00"
+  },
   {
    "titulo": "“El sueño es que vamos a recuperar el Mapocho”: Ministro Mas asegura que no ‘bajarán la guardia’ ante contaminación del río",
    "enlace": "https://www.theclinic.cl/2027/01/01/el-sueno-es-que-vamos-a-recuperar-el-mapocho-ministro-mas-asegura-que-no-bajaran-la-guardia-ante-contaminacion-del-rio/",
    "fuente": "The Clinic",
    "seccion": "Actualidad",
    "fecha": "2027-01-01T17:42:33+00:00"
-  },
-  {
-   "titulo": "7 momentos clave de la turbulenta relación entre EE.UU. y Cuba",
-   "enlace": "https://www.bbc.com/mundo/watch/crz663184w99o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2027-01-01T16:20:48+00:00"
-  },
-  {
-   "titulo": "\"Una escena oscura y violenta\": el cuadro de 1927 que presagió la caída de Alemania y el surgimiento del nazismo",
-   "enlace": "https://www.bbc.com/mundo/articles/c8e2dz1w30wo?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2027-01-01T15:29:01+00:00"
-  },
-  {
-   "titulo": "Fiscalía confirma detención de futbolista Damián Pizarro tras protagonizar accidente de tránsito: familia afectada lo acusa de fugarse",
-   "enlace": "https://www.theclinic.cl/2027/01/01/familia-acusa-a-futbolista-damian-pizarro-de-darse-a-la-fuga-tras-violento-choque/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2027-01-01T15:28:20+00:00"
-  },
-  {
-   "titulo": "Un juicio, un dinosaurio gigante y Mon Laferte en versión circense: Ocho obras imperdibles de Santiago a Mil 2027",
-   "enlace": "https://www.theclinic.cl/2027/01/01/un-juicio-un-dinosaurio-gigante-y-mon-laferte-en-version-circense-ocho-obras-imperdibles-de-santiago-a-mil-2027/",
-   "fuente": "The Clinic",
-   "seccion": "Actualidad",
-   "fecha": "2027-01-01T15:00:00+00:00"
-  },
-  {
-   "titulo": "Por qué los científicos están cambiando nuestra forma de medir el tiempo (y qué implicaciones tiene para la vida cotidiana)",
-   "enlace": "https://www.bbc.com/mundo/articles/cv8e05nj2e57o?at_medium=RSS&at_campaign=rss",
-   "fuente": "BBC Mundo",
-   "seccion": "Actualidad",
-   "fecha": "2027-01-01T14:16:33+00:00"
   },
   {
    "titulo": "Lana del Rey anuncia el lanzamiento de dos nuevos discos en 2027",
@@ -84,13 +91,6 @@ window.NOTICIAS = {
    "fuente": "CIPER",
    "seccion": "Actualidad",
    "fecha": "2026-12-31T17:50:14+00:00"
-  },
-  {
-   "titulo": "Fondo CNTV ratifica medida contra serie sobre la pianista María Paz Santibáñez y premia a otra postulante: Anexo 50",
-   "enlace": "https://www.latercera.com/culto/noticia/fondo-cntv-ratifica-medida-contra-serie-sobre-la-pianista-maria-paz-santibanez-y-premia-a-otra-postulante/",
-   "fuente": "Culto, La Tercera",
-   "seccion": "Libros y cultura",
-   "fecha": "2026-12-31T16:29:00+00:00"
   },
   {
    "titulo": "Derrame de Los Bronces: el Presidente pasmado",
